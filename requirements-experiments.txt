@@ -1,0 +1,4 @@
+# Additional dependencies for rebuilding the corpora and the figures (not needed for the demonstration).
+-r requirements.txt
+datasets>=3.2,<5           # download of HotpotQA (python -m rag_audit.whynot.corpus hotpot)
+matplotlib>=3.9,<4         # budget curves (python -m rag_audit.whynot.report --figures)

@@ -1,0 +1,52 @@
+{
+  "namespace": "test_hotpot_4omini_v3",
+  "suite_size": 30,
+  "suite_rule": "first 30 baseline-correct questions in manifest order",
+  "methods": {
+    "picky": {
+      "repairs_tested": 40,
+      "mean_broken": 1.525,
+      "mean_broken_ci95": [
+        0.975,
+        2.25
+      ],
+      "share_with_no_regression": 0.325,
+      "mean_broken_pct_of_suite": 5.083333333333333,
+      "mean_penalty": 0.3792830067731014
+    },
+    "blind_contains": {
+      "repairs_tested": 40,
+      "mean_broken": 1.0,
+      "mean_broken_ci95": [
+        0.55,
+        1.675
+      ],
+      "share_with_no_regression": 0.45,
+      "mean_broken_pct_of_suite": 3.3333333333333335,
+      "mean_penalty": 0.459375
+    },
+    "blind_penalty": {
+      "repairs_tested": 40,
+      "mean_broken": 1.4,
+      "mean_broken_ci95": [
+        0.725,
+        2.3
+      ],
+      "share_with_no_regression": 0.4,
+      "mean_broken_pct_of_suite": 4.666666666666667,
+      "mean_penalty": 0.28125
+    }
+  },
+  "penalty_vs_broken_spearman": {
+    "rho": 0.1500041505204732,
+    "p": 0.10199031464675488,
+    "n": 120
+  },
+  "median_split": {
+    "penalty_cut": 0.25,
+    "mean_broken_low_penalty": 0.8524590163934426,
+    "mean_broken_high_penalty": 1.7796610169491525,
+    "n_low": 61,
+    "n_high": 59
+  }
+}

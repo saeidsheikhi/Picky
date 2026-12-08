@@ -1,0 +1,5 @@
+# Picky is run from a checkout (no installation step); this file only configures the test runner.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-q"

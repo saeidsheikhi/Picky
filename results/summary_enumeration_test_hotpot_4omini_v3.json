@@ -1,0 +1,49 @@
+{
+  "namespace": "test_hotpot_4omini_v3",
+  "corpus_passages": 66581,
+  "queries": 124,
+  "generator_calls": 0,
+  "score_vectors_s": {
+    "n": 124,
+    "mean": 0.0057429774934726376,
+    "p50": 0.0056725796312093735,
+    "p90": 0.006114348024129868,
+    "max": 0.007711425423622131
+  },
+  "sweep_s": {
+    "n": 124,
+    "mean": 0.0007841053358729809,
+    "p50": 0.0006600329652428627,
+    "p90": 0.0011360861361026766,
+    "max": 0.0026801787316799164
+  },
+  "lineage_s": {
+    "n": 124,
+    "mean": 0.005569857635325001,
+    "p50": 0.0055688610300421715,
+    "p90": 0.005713922157883644,
+    "max": 0.005825383588671684
+  },
+  "propose_s": {
+    "n": 124,
+    "mean": 0.014459425553439124,
+    "p50": 0.007020574063062668,
+    "p90": 0.040361101180315016,
+    "max": 0.07084864750504494
+  },
+  "refinements": {
+    "n": 124,
+    "mean": 6.387096774193548,
+    "p50": 5.0,
+    "p90": 16.0,
+    "max": 25.0
+  },
+  "breakpoints_per_query": {
+    "n": 124,
+    "mean": 800.5725806451613,
+    "p50": 48.0,
+    "p90": 2147.6000000000017,
+    "max": 18412.0
+  },
+  "note": "single CPU thread; cross-encoder scores and query embeddings read from the local cache; score_vectors_s is therefore the cached-embedding path"
+}

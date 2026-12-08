@@ -1,0 +1,1 @@
+{"model": "nomic-embed-text:latest", "n": 2067, "dim": 768, "doc_prefix": "search_document: ", "built_s": 172.22403478622437}

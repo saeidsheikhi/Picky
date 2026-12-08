@@ -1,0 +1,69 @@
+{
+ "generator": "openrouter:openai/gpt-4o-mini",
+ "generator_calls": 206,
+ "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+ "call_budget": 10,
+ "scenarios": 8,
+ "corpora": {
+  "hotpot": {
+   "corpus_sha256": "eedb812fe7e2425414b64241c52ecc5f983c7a2db977017b9af41ed80defbc06",
+   "passages": 66581,
+   "index_dir": "hotpot_eedb812fe7e2",
+   "score_vectors": 28,
+   "query_embeddings": 28,
+   "cross_encoder_scores": 1908,
+   "embedding_model": "nomic-embed-text:latest"
+  },
+  "squad": {
+   "corpus_sha256": "2b6333fdaf1cb559cdf00234874c996052a4c9d9d05ffe27cdbda44e884a0143",
+   "passages": 2067,
+   "index_dir": "squad_2b6333fdaf1c",
+   "score_vectors": 3,
+   "query_embeddings": 3,
+   "cross_encoder_scores": 238,
+   "embedding_model": "nomic-embed-text:latest"
+  }
+ },
+ "files": {
+  "expected.json": {
+   "bytes": 20364,
+   "sha256": "751e65235b81b512a80ef0d3b88d12afcb4edb51858086b84a96ff39005a470c"
+  },
+  "hotpot/dense_scores.npz": {
+   "bytes": 6391313,
+   "sha256": "891d1ce7b2fe7ed9e69132476688f32d28efe23cfa720761f4f13a704d695a5f"
+  },
+  "hotpot/query_cache.sqlite": {
+   "bytes": 434176,
+   "sha256": "33ed1e23ff18e9efb68d8b9d09dfcb0dd556ff8bf250eb5dab55fe59db1d93a6"
+  },
+  "hotpot_passages.jsonl.xz": {
+   "bytes": 10730636,
+   "sha256": "8a2155bd97d277b44995522e28f52b664298eaf0c431bc16d845d7fecca46364"
+  },
+  "llm_cache.sqlite": {
+   "bytes": 856064,
+   "sha256": "fb7c2e83c93e6df7514269f5dba02456c1f5e628379e3ac5c4b954c14389c97a"
+  },
+  "squad/dense.npy": {
+   "bytes": 6349952,
+   "sha256": "91a598d90ea194b23e9ca1eb99f168c1346b4a9b6159c65b5434791bdfe0075b"
+  },
+  "squad/dense_meta.json": {
+   "bytes": 125,
+   "sha256": "be954eb46e342d9e07d03ac1756b7eac6029b4e4c0aef1e5f16a918eabbdb770"
+  },
+  "squad/dense_scores.npz": {
+   "bytes": 22258,
+   "sha256": "ce9f7b0d1368e264759ab9c847872d736c7ab5cbcf37856b08a54c23ebe6af8b"
+  },
+  "squad/query_cache.sqlite": {
+   "bytes": 73728,
+   "sha256": "9b8bd436f77094b2aabf669d8936406355ec46ecc34675c69cc87eaf0d23bb07"
+  },
+  "squad_passages.jsonl.xz": {
+   "bytes": 518968,
+   "sha256": "06ced01d8e7c6ff94bd2cb91749dc42744d55cc20e560a2daf71ac27af662028"
+  }
+ }
+}

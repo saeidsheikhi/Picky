@@ -1,0 +1,83 @@
+{
+  "namespace": "test_hotpot_4omini_v3",
+  "fine_space": {
+    "alpha": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75,
+      100
+    ],
+    "m": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "rerank": [
+      true,
+      false
+    ]
+  },
+  "n_configurations": 6089,
+  "methods": {
+    "blind_penalty_fine": "penalty",
+    "blind_contains_fine": "contains"
+  },
+  "budget_calls": 10,
+  "engine_code_sha256": "7e49c66e6c2682924d09e7354ec46930df275fd6bd53ad767bbc941ca4a3d1b5",
+  "followup_sha256": "0c37ce759174e37ea4aa909420e8831146c190b6256afb8714fc649caff73c5f",
+  "model": {
+    "spec": "openrouter:openai/gpt-4o-mini",
+    "identity": "openai/gpt-4o-mini",
+    "pricing": {
+      "prompt": "0.00000015",
+      "completion": "0.0000006",
+      "input_cache_read": "0.000000075"
+    }
+  },
+  "created_utc": "2026-12-07T13:25:14+00:00"
+}

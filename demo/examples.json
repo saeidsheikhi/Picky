@@ -1,0 +1,39 @@
+{
+ "_note": "Examples for the demonstration, selected by hand from the DEVELOPMENT split after the development runs (results/dev_hotpot_4omini_v3). They illustrate the explanation types and are not evidence for any claim. Every example listed here can be replayed from the demonstration pack without a generator (demo_pack/expected.json records the outcomes).",
+ "hotpot": [
+  {
+   "id": "5a84f5865542991dd0999e30",
+   "note": "retrieve is picky: the answer passage is outside the top-k; repaired by shifting the hybrid weight"
+  },
+  {
+   "id": "5a8089535542992bc0c4a762",
+   "note": "select is picky: the reranker leaves the witness just below the context cut"
+  },
+  {
+   "id": "5a8e024f5542995085b37375",
+   "note": "select is picky: reranker demotes the witness; a tighter retrieval repairs it"
+  },
+  {
+   "id": "5ae3639b5542991a06ce99b2",
+   "note": "generate is picky: both witnesses reach the generator, distractors change the answer"
+  },
+  {
+   "id": "5ab430f655429942dd415eca",
+   "note": "two-passage witness set (multi-hop)"
+  },
+  {
+   "id": "5add16b65542990d50227dd2",
+   "note": "retrieve is picky; blind search fails within the budget"
+  },
+  {
+   "id": "5abba91e554299642a094b10",
+   "note": "no witness found: none of the probed candidate sets lets this generator derive the expected answer; neither witness-free search repairs it within ten calls"
+  }
+ ],
+ "squad": [
+  {
+   "id": "572917ff6aef051400154a5e",
+   "note": "generate is picky: the evidence is in the context, a competing figure wins"
+  }
+ ]
+}

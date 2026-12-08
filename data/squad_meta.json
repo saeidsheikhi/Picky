@@ -1,0 +1,17 @@
+{
+  "source": "SQuAD v1.1 dev (rajpurkar.github.io/SQuAD-explorer)",
+  "license": "CC BY-SA 4.0",
+  "raw_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "name": "squad",
+  "seed": 2027,
+  "n_passages": 2067,
+  "n_questions": 10570,
+  "splits": {
+    "dev": 300,
+    "test": 1200,
+    "reserve": 9070
+  },
+  "corpus_sha256": "2b6333fdaf1cb559cdf00234874c996052a4c9d9d05ffe27cdbda44e884a0143",
+  "questions_sha256": "fe674aefe6949a145f3920a1ae3452fbf06a708566261662d72aefbc438b6c00",
+  "split_rule": "sort by id, random.Random(2027).shuffle, first 300 dev, next 1200 test, rest reserve"
+}

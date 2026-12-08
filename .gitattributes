@@ -1,0 +1,4 @@
+# Store and check out every file byte for byte, on every platform. Checksums of code, data and result
+# files are recorded in experiment manifests and in demo_pack/MANIFEST.json; line-ending conversion
+# (for example core.autocrlf on Windows) would silently invalidate them.
+* -text

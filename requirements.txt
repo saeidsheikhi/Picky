@@ -1,0 +1,11 @@
+# Runtime and test dependencies of Picky (demonstration, engine, tests). Tested with Python 3.12.
+# requirements.lock lists the exact versions of the environment in which the reported runs were executed.
+numpy>=2.0,<3
+scipy>=1.13,<2
+pandas>=2.2,<3
+requests>=2.32,<3
+python-dotenv>=1.0,<2
+streamlit>=1.50,<2
+altair>=5.4,<7
+fastembed>=0.6,<1          # cross-encoder reranker (ONNX, CPU); the model is downloaded on first use
+pytest>=8,<10

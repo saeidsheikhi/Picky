@@ -1,0 +1,988 @@
+[
+ {
+  "corpus": "hotpot",
+  "id": "5a84f5865542991dd0999e30",
+  "question": "What Irish county are the band that had a concert tour called the In Blue Tour?",
+  "expected": "County Louth",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "unknown",
+   "is_expected": false,
+   "context": [
+    "In Blue Tour",
+    "Take Me Home Tour (One Direction)",
+    "Black & Blue Tour",
+    "Up All Night Tour"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "The Corrs"
+   ],
+   "picky_operator": "retrieve",
+   "detail": "top-k cut at k=20: witness rank(s) [23]",
+   "generator_calls": 2,
+   "repaired_at_call": 1,
+   "lineage": [
+    {
+     "witness": "The Corrs",
+     "retrieve_rank": 23,
+     "in_topk": false,
+     "rerank_rank": null,
+     "in_context": false
+    }
+   ],
+   "evidence_reaching_configurations": 15,
+   "refinement": {
+    "change": "alpha 0.5->0.871, k 20->5",
+    "penalty": 0.558,
+    "answer": "County Louth"
+   },
+   "probes": [
+    {
+     "step": "isolate",
+     "passages": [
+      "The Corrs"
+     ],
+     "answer": "County Louth",
+     "ok": true
+    }
+   ]
+  },
+  "controls": {
+   "available": true,
+   "generator_calls": 6,
+   "witness_alone": "County Louth",
+   "no_passage": "unknown",
+   "unrelated_passages": "unknown",
+   "closed_book": "Donegal",
+   "repaired_context_without_witness": "unknown",
+   "repaired_context_without_placebo": "County Louth",
+   "context_grounded": true,
+   "witness_is_counterfactual_cause": true
+  },
+  "side_effects": {
+   "available": true,
+   "largest_suite_in_cache": 15,
+   "suite": 15,
+   "contexts_changed": 12,
+   "broken": 0,
+   "additionally_fixed": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->0.9, k 20->9",
+      "penalty": 0.538
+     }
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->1, k 20->10",
+      "penalty": 0.625
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "Black & Blue Tour",
+    "answer": "unknown",
+    "is_expected": false
+   },
+   {
+    "removed": "Up All Night Tour",
+    "answer": "unknown",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "hotpot",
+  "id": "5a8089535542992bc0c4a762",
+  "question": "Maria Curcio taught a classical pianist who is of what South American lineage?",
+  "expected": "Argentine",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "unknown",
+   "is_expected": false,
+   "context": [
+    "Maria Curcio",
+    "Maria Szraiber",
+    "Norman Krieger",
+    "Maria Grinberg"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "Martha Argerich"
+   ],
+   "picky_operator": "select",
+   "detail": "context cut at m=4: rank(s) after rerank [5]",
+   "generator_calls": 2,
+   "repaired_at_call": 1,
+   "lineage": [
+    {
+     "witness": "Martha Argerich",
+     "retrieve_rank": 6,
+     "in_topk": true,
+     "rerank_rank": 5,
+     "in_context": false
+    }
+   ],
+   "evidence_reaching_configurations": 10,
+   "refinement": {
+    "change": "m 4->5",
+    "penalty": 0.125,
+    "answer": "Argentine"
+   },
+   "probes": [
+    {
+     "step": "isolate",
+     "passages": [
+      "Martha Argerich"
+     ],
+     "answer": "Argentine",
+     "ok": true
+    }
+   ]
+  },
+  "controls": {
+   "available": true,
+   "generator_calls": 6,
+   "witness_alone": "Argentine",
+   "no_passage": "unknown",
+   "unrelated_passages": "unknown",
+   "closed_book": "Venezuelan",
+   "repaired_context_without_witness": "unknown",
+   "repaired_context_without_placebo": "Argentine",
+   "context_grounded": true,
+   "witness_is_counterfactual_cause": true
+  },
+  "side_effects": {
+   "available": true,
+   "largest_suite_in_cache": 15,
+   "suite": 15,
+   "contexts_changed": 15,
+   "broken": 1,
+   "additionally_fixed": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 2,
+     "repair": {
+      "change": "m 4->5",
+      "penalty": 0.125
+     }
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "m 4->5",
+      "penalty": 0.125
+     }
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 4,
+     "repair": {
+      "change": "m 4->6",
+      "penalty": 0.25
+     }
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "m 4->6",
+      "penalty": 0.25
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "Maria Grinberg",
+    "answer": "Martha Argerich",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "hotpot",
+  "id": "5a8e024f5542995085b37375",
+  "question": "The composer of the album \"Nightbook\" received his training at what school?",
+  "expected": "Conservatorio Verdi",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "unknown",
+   "is_expected": false,
+   "context": [
+    "Nightbook",
+    "Johann Gottlieb Naumann",
+    "Ross Lee Finney",
+    "Elaine Bearer"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "Ludovico Einaudi"
+   ],
+   "picky_operator": "select",
+   "detail": "context cut at m=4: rank(s) after rerank [9]",
+   "generator_calls": 2,
+   "repaired_at_call": 1,
+   "lineage": [
+    {
+     "witness": "Ludovico Einaudi",
+     "retrieve_rank": 10,
+     "in_topk": true,
+     "rerank_rank": 9,
+     "in_context": false
+    }
+   ],
+   "evidence_reaching_configurations": 23,
+   "refinement": {
+    "change": "alpha 0.5->0.554, k 20->7",
+    "penalty": 0.216,
+    "answer": "Conservatorio Verdi in Milan"
+   },
+   "probes": [
+    {
+     "step": "isolate",
+     "passages": [
+      "Ludovico Einaudi"
+     ],
+     "answer": "Conservatorio Verdi in Milan",
+     "ok": true
+    }
+   ]
+  },
+  "controls": {
+   "available": true,
+   "generator_calls": 6,
+   "witness_alone": "Conservatorio Verdi in Milan",
+   "no_passage": "unknown",
+   "unrelated_passages": "unknown",
+   "closed_book": "Royal Academy of Music",
+   "repaired_context_without_witness": "unknown",
+   "repaired_context_without_placebo": "Conservatorio Verdi in Milan",
+   "context_grounded": true,
+   "witness_is_counterfactual_cause": true
+  },
+  "side_effects": {
+   "available": false,
+   "largest_suite_in_cache": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->0.6, k 20->7",
+      "penalty": 0.262
+     }
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->0.75, k 20->5",
+      "penalty": 0.438
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "Elaine Bearer",
+    "answer": "unknown",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "hotpot",
+  "id": "5ae3639b5542991a06ce99b2",
+  "question": "Edward Marszewski is the editor-in-chief of Lumpen, who is the editor-in-chief of Saveur?",
+  "expected": "Colman Andrews",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "James Oseland",
+   "is_expected": false,
+   "context": [
+    "Lumpen (magazine)",
+    "James Oseland",
+    "Colman Andrews",
+    "Saveur"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "Lumpen (magazine)",
+    "Saveur"
+   ],
+   "picky_operator": "generate",
+   "detail": "all witnesses reach the generator; the surrounding context changes its answer",
+   "generator_calls": 3,
+   "repaired_at_call": 1,
+   "lineage": [
+    {
+     "witness": "Lumpen (magazine)",
+     "retrieve_rank": 1,
+     "in_topk": true,
+     "rerank_rank": 1,
+     "in_context": true
+    },
+    {
+     "witness": "Saveur",
+     "retrieve_rank": 2,
+     "in_topk": true,
+     "rerank_rank": 4,
+     "in_context": true
+    }
+   ],
+   "evidence_reaching_configurations": 1,
+   "refinement": {
+    "change": "k 20->2, m 4->2",
+    "penalty": 0.475,
+    "answer": "Colman Andrews"
+   },
+   "probes": [
+    {
+     "step": "isolate",
+     "passages": [
+      "Saveur"
+     ],
+     "answer": "unknown",
+     "ok": false
+    },
+    {
+     "step": "shrink",
+     "passages": [
+      "Lumpen (magazine)"
+     ],
+     "answer": "unknown",
+     "ok": false
+    },
+    {
+     "step": "shrink",
+     "passages": [
+      "Saveur"
+     ],
+     "answer": "unknown",
+     "ok": false
+    }
+   ]
+  },
+  "controls": {
+   "available": true,
+   "generator_calls": 4,
+   "witness_alone": "Colman Andrews",
+   "no_passage": "unknown",
+   "unrelated_passages": "unknown",
+   "closed_book": "unknown",
+   "repaired_context_without_witness": "unknown",
+   "repaired_context_without_placebo": null,
+   "context_grounded": true,
+   "witness_is_counterfactual_cause": true
+  },
+  "side_effects": {
+   "available": true,
+   "largest_suite_in_cache": 15,
+   "suite": 15,
+   "contexts_changed": 15,
+   "broken": 1,
+   "additionally_fixed": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 8,
+     "repair": {
+      "change": "k 20->3, m 4->3",
+      "penalty": 0.338
+     }
+    },
+    "answer_string": {
+     "generator_calls": 6,
+     "repair": {
+      "change": "k 20->3, m 4->3",
+      "penalty": 0.338
+     }
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 9,
+     "repair": {
+      "change": "rerank on->off, m 4->3",
+      "penalty": 0.625
+     }
+    },
+    "answer_string": {
+     "generator_calls": 6,
+     "repair": {
+      "change": "rerank on->off, m 4->3",
+      "penalty": 0.625
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "James Oseland",
+    "answer": "Colman Andrews",
+    "is_expected": true
+   },
+   {
+    "removed": "Colman Andrews",
+    "answer": "James Oseland",
+    "is_expected": false
+   },
+   {
+    "removed": "Saveur",
+    "answer": "James Oseland",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "hotpot",
+  "id": "5ab430f655429942dd415eca",
+  "question": "\"The Chance of a Lunchtime\" is an episode of a BBC sitcom writtem by who?",
+  "expected": "John Sullivan",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "unknown",
+   "is_expected": false,
+   "context": [
+    "The Chance of a Lunchtime",
+    "Time on Our Hands",
+    "I Done It My Way",
+    "A Losing Streak"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "The Chance of a Lunchtime",
+    "Only Fools and Horses"
+   ],
+   "picky_operator": "select",
+   "detail": "context cut at m=4: rank(s) after rerank [13]",
+   "generator_calls": 5,
+   "repaired_at_call": 1,
+   "lineage": [
+    {
+     "witness": "The Chance of a Lunchtime",
+     "retrieve_rank": 1,
+     "in_topk": true,
+     "rerank_rank": 1,
+     "in_context": true
+    },
+    {
+     "witness": "Only Fools and Horses",
+     "retrieve_rank": 9,
+     "in_topk": true,
+     "rerank_rank": 13,
+     "in_context": false
+    }
+   ],
+   "evidence_reaching_configurations": 1,
+   "refinement": {
+    "change": "alpha 0.5->0.65, k 20->5",
+    "penalty": 0.338,
+    "answer": "John Sullivan"
+   },
+   "probes": [
+    {
+     "step": "isolate",
+     "passages": [
+      "Only Fools and Horses"
+     ],
+     "answer": "unknown",
+     "ok": false
+    },
+    {
+     "step": "shrink",
+     "passages": [
+      "The Chance of a Lunchtime",
+      "Time on Our Hands",
+      "The World at One"
+     ],
+     "answer": "unknown",
+     "ok": false
+    },
+    {
+     "step": "shrink",
+     "passages": [
+      "The Chance of a Lunchtime",
+      "Time on Our Hands",
+      "Only Fools and Horses"
+     ],
+     "answer": "John Sullivan",
+     "ok": true
+    },
+    {
+     "step": "shrink",
+     "passages": [
+      "The Chance of a Lunchtime",
+      "Only Fools and Horses"
+     ],
+     "answer": "John Sullivan",
+     "ok": true
+    },
+    {
+     "step": "shrink",
+     "passages": [
+      "Only Fools and Horses"
+     ],
+     "answer": "unknown",
+     "ok": false
+    }
+   ]
+  },
+  "controls": {
+   "available": true,
+   "generator_calls": 5,
+   "witness_alone": "John Sullivan",
+   "no_passage": "unknown",
+   "unrelated_passages": "unknown",
+   "closed_book": "unknown",
+   "repaired_context_without_witness": "unknown",
+   "repaired_context_without_placebo": "John Sullivan",
+   "context_grounded": true,
+   "witness_is_counterfactual_cause": true
+  },
+  "side_effects": {
+   "available": false,
+   "largest_suite_in_cache": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->0.65, k 20->5",
+      "penalty": 0.338
+     }
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 9,
+     "repair": {
+      "change": "alpha 0.5->0.75, k 20->5",
+      "penalty": 0.438
+     }
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->0.75, k 20->5",
+      "penalty": 0.438
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "I Done It My Way",
+    "answer": "unknown",
+    "is_expected": false
+   },
+   {
+    "removed": "A Losing Streak",
+    "answer": "unknown",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "hotpot",
+  "id": "5add16b65542990d50227dd2",
+  "question": "What is the age range of the league for which the Bobby Smith Trophy is awarded?",
+  "expected": "16–21",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "unknown",
+   "is_expected": false,
+   "context": [
+    "Bobby Smith Trophy",
+    "NHL Plus-Minus Award",
+    "Chris Clifford",
+    "James P. McCaffrey Trophy"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "Ontario Hockey League"
+   ],
+   "picky_operator": "retrieve",
+   "detail": "top-k cut at k=20: witness rank(s) [51]",
+   "generator_calls": 2,
+   "repaired_at_call": 1,
+   "lineage": [
+    {
+     "witness": "Ontario Hockey League",
+     "retrieve_rank": 51,
+     "in_topk": false,
+     "rerank_rank": null,
+     "in_context": false
+    }
+   ],
+   "evidence_reaching_configurations": 1,
+   "refinement": {
+    "change": "alpha 0.5->0.708, m 4->9",
+    "penalty": 0.833,
+    "answer": "16–21"
+   },
+   "probes": [
+    {
+     "step": "isolate",
+     "passages": [
+      "Ontario Hockey League"
+     ],
+     "answer": "16–21",
+     "ok": true
+    }
+   ]
+  },
+  "controls": {
+   "available": true,
+   "generator_calls": 6,
+   "witness_alone": "16–21",
+   "no_passage": "unknown",
+   "unrelated_passages": "unknown",
+   "closed_book": "16 to 21 years old",
+   "repaired_context_without_witness": "unknown",
+   "repaired_context_without_placebo": "16–21",
+   "context_grounded": true,
+   "witness_is_counterfactual_cause": true
+  },
+  "side_effects": {
+   "available": false,
+   "largest_suite_in_cache": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->0.8, m 4->5",
+      "penalty": 0.425
+     }
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 1,
+     "repair": {
+      "change": "alpha 0.5->1",
+      "penalty": 0.5
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "Chris Clifford",
+    "answer": "unknown",
+    "is_expected": false
+   },
+   {
+    "removed": "James P. McCaffrey Trophy",
+    "answer": "unknown",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "hotpot",
+  "id": "5abba91e554299642a094b10",
+  "question": "What languages did the son of Sacagawea speak?",
+  "expected": "French and English",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "unknown",
+   "is_expected": false,
+   "context": [
+    "Museum of Human Beings",
+    "Ewe people",
+    "Charbonneau, Oregon",
+    "Semitic languages"
+   ]
+  },
+  "why_not": {
+   "witnesses": [],
+   "picky_operator": "no-witness",
+   "detail": "no sufficient evidence found in the corpus for this generator",
+   "generator_calls": 4,
+   "repaired_at_call": null,
+   "lineage": [],
+   "evidence_reaching_configurations": 0,
+   "refinement": null,
+   "probes": [
+    {
+     "step": "grow",
+     "passages": [
+      "Official Languages Act (Canada)"
+     ],
+     "answer": "unknown",
+     "ok": false
+    },
+    {
+     "step": "grow",
+     "passages": [
+      "Official Languages Act (Canada)",
+      "Museum of Human Beings"
+     ],
+     "answer": "unknown",
+     "ok": false
+    },
+    {
+     "step": "grow",
+     "passages": [
+      "Official Languages Act (Canada)",
+      "Museum of Human Beings",
+      "Jean Baptiste Charbonneau",
+      "French language"
+     ],
+     "answer": "French, English, German, Spanish, Shoshone",
+     "ok": false
+    },
+    {
+     "step": "grow",
+     "passages": [
+      "Official Languages Act (Canada)",
+      "Museum of Human Beings",
+      "Jean Baptiste Charbonneau",
+      "French language",
+      "Elie Wiesel",
+      "English language"
+     ],
+     "answer": "French, English, German, Spanish, Shoshone",
+     "ok": false
+    }
+   ]
+  },
+  "triage": {
+   "class": "unstable",
+   "answer": "French, English, German, Spanish, Shoshone",
+   "probes": 4
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 10,
+     "repair": null
+    }
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 10,
+     "repair": null
+    },
+    "answer_string": {
+     "generator_calls": 10,
+     "repair": null
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "Semitic languages",
+    "answer": "unknown",
+    "is_expected": false
+   }
+  ]
+ },
+ {
+  "corpus": "squad",
+  "id": "572917ff6aef051400154a5e",
+  "question": "How much does the services sector contribute to GDP?",
+  "expected": "61%",
+  "generator": "openrouter:openai/gpt-4o-mini",
+  "base": {
+   "alpha": 0.5,
+   "k": 20,
+   "rerank": true,
+   "m": 4
+  },
+  "pipeline": {
+   "answer": "62%",
+   "is_expected": false,
+   "context": [
+    "Kenya",
+    "Kenya",
+    "Kenya",
+    "Kenya"
+   ]
+  },
+  "why_not": {
+   "witnesses": [
+    "Kenya"
+   ],
+   "picky_operator": "generate",
+   "detail": "all witnesses reach the generator; the surrounding context changes its answer",
+   "generator_calls": 3,
+   "repaired_at_call": 3,
+   "lineage": [
+    {
+     "witness": "Kenya",
+     "retrieve_rank": 2,
+     "in_topk": true,
+     "rerank_rank": 2,
+     "in_context": true
+    }
+   ],
+   "evidence_reaching_configurations": 2,
+   "refinement": {
+    "change": "m 4->2",
+    "penalty": 0.25,
+    "answer": "61%"
+   },
+   "probes": [
+    {
+     "step": "grow",
+     "passages": [
+      "Kenya"
+     ],
+     "answer": "61%",
+     "ok": true
+    }
+   ]
+  },
+  "controls": {
+   "available": false
+  },
+  "side_effects": {
+   "available": false,
+   "largest_suite_in_cache": 0
+  },
+  "witness_free_search": {
+   "fine": {
+    "available": false
+   },
+   "grid": {
+    "available": true,
+    "blind": {
+     "generator_calls": 2,
+     "repair": {
+      "change": "m 4->2",
+      "penalty": 0.25
+     }
+    },
+    "answer_string": {
+     "generator_calls": 2,
+     "repair": {
+      "change": "m 4->2",
+      "penalty": 0.25
+     }
+    }
+   }
+  },
+  "what_if_one_passage_removed": [
+   {
+    "removed": "Kenya",
+    "answer": "62%",
+    "is_expected": false
+   }
+  ]
+ }
+]

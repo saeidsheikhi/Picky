@@ -1,0 +1,32 @@
+# Citation metadata for the software. The accompanying paper is under review; no DOI exists yet.
+# If the paper is published, add a `preferred-citation` entry with its bibliographic data.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Picky: Why-Not Provenance for Debugging Retrieval-Augmented Generation Pipelines"
+abstract: >-
+  Picky is a why-not provenance debugger for retrieval-augmented generation (RAG) pipelines.
+  Given a question, the answer the pipeline gave and the answer the developer expected, it finds
+  witness passages from which the same generator derives the expected answer, traces their lineage
+  through retrieval, reranking and selection to name the picky operator, computes the exact rank of
+  a witness over all hybrid retrieval weights without a generator call, enumerates and verifies
+  configuration refinements, and tests the explanation with counterfactual controls.
+authors:
+  - family-names: Sheikhi
+    given-names: Saeid
+    affiliation: "Faculty of Information Technology and Electrical Engineering, University of Oulu, Finland"
+  - family-names: Loven
+    given-names: Lauri
+    affiliation: "Faculty of Information Technology and Electrical Engineering, University of Oulu, Finland"
+repository-code: "https://github.com/saeidsheikhi/Picky"
+url: "https://github.com/saeidsheikhi/Picky"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-08"
+keywords:
+  - retrieval-augmented generation
+  - why-not provenance
+  - data provenance
+  - debugging
+  - query refinement
+  - counterfactual explanation

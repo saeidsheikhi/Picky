@@ -1,0 +1,22 @@
+# secrets and local configuration
+.env
+# environments, caches, bytecode
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+# working state: indexes, call cache, budget ledger, locks, logs (rebuilt or installed by scripts)
+state/
+# passage corpora and raw downloads (installed by scripts/prepare_demo.py or rebuilt by rag_audit.whynot.corpus)
+data/*_passages.jsonl
+data/raw/
+data/hf_cache/
+# figures written by `python -m rag_audit.whynot.report --figures`
+paper/
+# editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

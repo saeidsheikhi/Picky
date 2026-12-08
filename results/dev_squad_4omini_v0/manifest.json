@@ -1,0 +1,171 @@
+{
+  "namespace": "dev_squad_4omini_v0",
+  "version": "whynot-v1",
+  "created_utc": "2026-12-07T08:22:45+00:00",
+  "dataset": "squad",
+  "split": "dev",
+  "offset": 0,
+  "n_questions": 60,
+  "question_ids": [
+    "5727dd2e4b864d1900163eba",
+    "5728510f4b864d1900164938",
+    "5727c0402ca10214002d9565",
+    "572fd1c4947a6a140053cd02",
+    "5710eca0a58dae1900cd6b3c",
+    "56e763e800c9c71400d77088",
+    "572a0f073f37b31900478683",
+    "57377083c3c5551400e51edf",
+    "5725d51589a1e219009abf6f",
+    "56f87531a6d7ea1400e17671",
+    "57263cfcec44d21400f3dc90",
+    "571c3e8cdd7acb1400e4c0a7",
+    "5725d01989a1e219009abf28",
+    "57107932a58dae1900cd69cd",
+    "5727311d5951b619008f86ac",
+    "57338160d058e614000b5bfb",
+    "5726d8bd708984140094d35b",
+    "5727623a5951b619008f8924",
+    "572750df5951b619008f882f",
+    "570d2d68fed7b91900d45cbe",
+    "572a0b0b6aef0514001551f9",
+    "57273d8bf1498d1400e8f502",
+    "57111713a58dae1900cd6c00",
+    "5730d597f6cb411900e244d7",
+    "56de3d594396321400ee26cc",
+    "57299021af94a219006aa50b",
+    "5726f0e35951b619008f82f8",
+    "57302faa04bcaa1900d77313",
+    "5726e985dd62a815002e94db",
+    "572ffd9e04bcaa1900d76fc7",
+    "57287fec4b864d1900164a3d",
+    "56d9cb47dc89441400fdb834",
+    "572965e73f37b3190047832b",
+    "56f87000aef2371900626074",
+    "5726ba2c708984140094cf5b",
+    "56f827caa6d7ea1400e17439",
+    "5726e313f1498d1400e8eeb2",
+    "5726f8abf1498d1400e8f168",
+    "56f8575aaef2371900625ffe",
+    "56e7542f00c9c71400d76fbd",
+    "571c879bdd7acb1400e4c0ee",
+    "572811434b864d190016438d",
+    "56d70e570d65d2140019833c",
+    "57274e975951b619008f87f9",
+    "57309bfb8ab72b1400f9c5e7",
+    "57264a8cdd62a815002e808e",
+    "5705f09e75f01819005e77a7",
+    "5727dd2e4b864d1900163ebc",
+    "57284d484b864d1900164903",
+    "57114e8d50c2381900b54a5f",
+    "5726c80c5951b619008f7de7",
+    "5733e8ae4776f419006614a6",
+    "5706111a52bb89140068984d",
+    "572ff56304bcaa1900d76f31",
+    "57306797396df919000960f2",
+    "572917ff6aef051400154a5e",
+    "5730c8a1f6cb411900e244a0",
+    "56be8e613aeaaa14008c90d1",
+    "56d2045de7d4791d009025f5",
+    "56bf2afe3aeaaa14008c9543"
+  ],
+  "question_ids_sha256": "f7235c012f685e221be389d3eec6d0ce71a364c23a5810d253274bcfeb02704b",
+  "dataset_meta": {
+    "source": "SQuAD v1.1 dev (rajpurkar.github.io/SQuAD-explorer)",
+    "license": "CC BY-SA 4.0",
+    "raw_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+    "name": "squad",
+    "seed": 2027,
+    "n_passages": 2067,
+    "n_questions": 10570,
+    "splits": {
+      "dev": 300,
+      "test": 1200,
+      "reserve": 9070
+    },
+    "corpus_sha256": "2b6333fdaf1cb559cdf00234874c996052a4c9d9d05ffe27cdbda44e884a0143",
+    "questions_sha256": "fe674aefe6949a145f3920a1ae3452fbf06a708566261662d72aefbc438b6c00",
+    "split_rule": "sort by id, random.Random(2027).shuffle, first 300 dev, next 1200 test, rest reserve"
+  },
+  "model": {
+    "spec": "openrouter:openai/gpt-4o-mini",
+    "identity": "openai/gpt-4o-mini",
+    "pricing": {
+      "prompt": "0.00000015",
+      "completion": "0.0000006",
+      "input_cache_read": "0.000000075"
+    }
+  },
+  "embed_model": "nomic-embed-text:latest",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "base_config": {
+    "alpha": 0.5,
+    "k": 20,
+    "rerank": true,
+    "m": 4
+  },
+  "budget_calls": 10,
+  "methods": [
+    "picky",
+    "picky_noprobe",
+    "oracle_gold",
+    "blind_penalty",
+    "blind_random",
+    "ladder"
+  ],
+  "penalty_weights": {
+    "alpha": 1.0,
+    "k": 0.25,
+    "m": 0.5,
+    "rerank": 0.5
+  },
+  "grid": {
+    "alpha": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "k": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "m": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      10
+    ],
+    "rerank": [
+      true,
+      false
+    ]
+  },
+  "bounds": {
+    "K_MAX": 100,
+    "M_MAX": 10
+  },
+  "discovery": {
+    "prefixes": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "n_aug": 20,
+    "n_lex": 20,
+    "n_cand": 6,
+    "answer_bonus": 2.0
+  },
+  "generator_prompt_sha256": "29323941c6c55795594fedbdff267cbd5146f47e6134c60c106cade7e0a3cd0c",
+  "seed": 2027,
+  "code_sha256": "629c1e6ed376a72c52fb75e4bcc4440f8335028a34ece11cf7161f808bf4a36a",
+  "purpose": "runner smoke test on dev split"
+}

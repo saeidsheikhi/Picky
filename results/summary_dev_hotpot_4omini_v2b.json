@@ -1,0 +1,978 @@
+{
+  "namespace": "dev_hotpot_4omini_v2b",
+  "status": "complete",
+  "manifest": {
+    "dataset": "hotpot",
+    "split": "dev",
+    "n_questions": 150,
+    "model": {
+      "spec": "openrouter:openai/gpt-4o-mini",
+      "identity": "openai/gpt-4o-mini",
+      "pricing": {
+        "prompt": "0.00000015",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000075"
+      }
+    },
+    "base_config": {
+      "alpha": 0.5,
+      "k": 20,
+      "rerank": true,
+      "m": 4
+    },
+    "budget_calls": 10,
+    "code_sha256": "bafa610168eff45f6899feeb0b715e74fcf7c19cecee91076da22d5df87363d9",
+    "created_utc": "2026-12-07T09:31:08+00:00",
+    "penalty_weights": {
+      "alpha": 1.0,
+      "k": 0.25,
+      "m": 0.5,
+      "rerank": 0.5
+    }
+  },
+  "counts": {
+    "questions_planned": 150,
+    "baseline_done": 150,
+    "baseline_correct": 83,
+    "failing": 67,
+    "failing_with_all_methods": 67,
+    "attempt_errors": 0,
+    "baseline_invalid_json": 0
+  },
+  "baseline_accuracy": 0.5533333333333333,
+  "gold_stage_of_failing": {
+    "select": 24,
+    "retrieve": 21,
+    "generate": 22
+  },
+  "methods": {
+    "picky": {
+      "n": 67,
+      "repaired": 18,
+      "repair_rate": 0.26865671641791045,
+      "repair_rate_ci95": [
+        0.16417910447761194,
+        0.373134328358209
+      ],
+      "mean_calls_all": 4.776119402985074,
+      "mean_calls_all_ci95": [
+        4.313432835820896,
+        5.2835820895522385
+      ],
+      "mean_calls_to_repair": 1.5,
+      "median_calls_to_repair": 1.0,
+      "median_penalty": 0.3694619107414646,
+      "mean_penalty": 0.4442763537522678,
+      "grounded_repairs": 16,
+      "grounded_share_of_repairs": 0.8888888888888888,
+      "mean_prompt_tokens": 2233.044776119403,
+      "mean_compute_s": 5.027625686475146,
+      "total_cost_usd": 0.0253965,
+      "repair_rate_at_budget": [
+        0.23880597014925373,
+        0.23880597014925373,
+        0.2537313432835821,
+        0.2537313432835821,
+        0.2537313432835821,
+        0.2537313432835821,
+        0.2537313432835821,
+        0.26865671641791045,
+        0.26865671641791045,
+        0.26865671641791045
+      ],
+      "auc_budget": 0.25522388059701495
+    },
+    "picky_fb": {
+      "n": 67,
+      "repaired": 20,
+      "repair_rate": 0.29850746268656714,
+      "repair_rate_ci95": [
+        0.19402985074626866,
+        0.40298507462686567
+      ],
+      "mean_calls_all": 8.0,
+      "mean_calls_all_ci95": [
+        7.17910447761194,
+        8.761194029850746
+      ],
+      "mean_calls_to_repair": 2.1,
+      "median_calls_to_repair": 1.0,
+      "median_penalty": 0.375,
+      "mean_penalty": 0.5060987183770409,
+      "grounded_repairs": 18,
+      "grounded_share_of_repairs": 0.9,
+      "mean_prompt_tokens": 4405.611940298508,
+      "mean_compute_s": 8.238967143054774,
+      "total_cost_usd": 0.0487398,
+      "repair_rate_at_budget": [
+        0.23880597014925373,
+        0.23880597014925373,
+        0.2537313432835821,
+        0.2537313432835821,
+        0.2537313432835821,
+        0.26865671641791045,
+        0.26865671641791045,
+        0.2835820895522388,
+        0.29850746268656714,
+        0.29850746268656714
+      ],
+      "auc_budget": 0.2656716417910448
+    },
+    "picky_noprobe": {
+      "n": 67,
+      "repaired": 21,
+      "repair_rate": 0.31343283582089554,
+      "repair_rate_ci95": [
+        0.208955223880597,
+        0.417910447761194
+      ],
+      "mean_calls_all": 3.7761194029850746,
+      "mean_calls_all_ci95": [
+        2.955223880597015,
+        4.626865671641791
+      ],
+      "mean_calls_to_repair": 1.9047619047619047,
+      "median_calls_to_repair": 1.0,
+      "median_penalty": 0.375,
+      "mean_penalty": 0.4834999966425382,
+      "grounded_repairs": 18,
+      "grounded_share_of_repairs": 0.8571428571428571,
+      "mean_prompt_tokens": 2098.2388059701493,
+      "mean_compute_s": 3.943393655732941,
+      "total_cost_usd": 0.023270100000000002,
+      "repair_rate_at_budget": [
+        0.23880597014925373,
+        0.23880597014925373,
+        0.2537313432835821,
+        0.2835820895522388,
+        0.2835820895522388,
+        0.29850746268656714,
+        0.31343283582089554,
+        0.31343283582089554,
+        0.31343283582089554,
+        0.31343283582089554
+      ],
+      "auc_budget": 0.28507462686567164
+    },
+    "oracle_gold": {
+      "n": 67,
+      "repaired": 20,
+      "repair_rate": 0.29850746268656714,
+      "repair_rate_ci95": [
+        0.19402985074626866,
+        0.417910447761194
+      ],
+      "mean_calls_all": 3.253731343283582,
+      "mean_calls_all_ci95": [
+        2.4477611940298507,
+        4.08955223880597
+      ],
+      "mean_calls_to_repair": 1.4,
+      "median_calls_to_repair": 1.0,
+      "median_penalty": 0.375,
+      "mean_penalty": 0.4579720816448717,
+      "grounded_repairs": 20,
+      "grounded_share_of_repairs": 1.0,
+      "mean_prompt_tokens": 2113.5223880597014,
+      "mean_compute_s": 3.4270261913927187,
+      "total_cost_usd": 0.0230661,
+      "repair_rate_at_budget": [
+        0.26865671641791045,
+        0.26865671641791045,
+        0.2835820895522388,
+        0.2835820895522388,
+        0.2835820895522388,
+        0.2835820895522388,
+        0.29850746268656714,
+        0.29850746268656714,
+        0.29850746268656714,
+        0.29850746268656714
+      ],
+      "auc_budget": 0.28656716417910444
+    },
+    "blind_penalty": {
+      "n": 67,
+      "repaired": 15,
+      "repair_rate": 0.22388059701492538,
+      "repair_rate_ci95": [
+        0.11940298507462686,
+        0.3283582089552239
+      ],
+      "mean_calls_all": 9.164179104477611,
+      "mean_calls_all_ci95": [
+        8.597014925373134,
+        9.656716417910447
+      ],
+      "mean_calls_to_repair": 6.266666666666667,
+      "median_calls_to_repair": 8.0,
+      "median_penalty": 0.4375,
+      "mean_penalty": 0.38333333333333336,
+      "grounded_repairs": 10,
+      "grounded_share_of_repairs": 0.6666666666666666,
+      "mean_prompt_tokens": 5037.895522388059,
+      "mean_compute_s": 8.922242558436162,
+      "total_cost_usd": 0.05590605,
+      "repair_rate_at_budget": [
+        0.029850746268656716,
+        0.05970149253731343,
+        0.05970149253731343,
+        0.08955223880597014,
+        0.08955223880597014,
+        0.08955223880597014,
+        0.1044776119402985,
+        0.13432835820895522,
+        0.1791044776119403,
+        0.22388059701492538
+      ],
+      "auc_budget": 0.10597014925373134
+    },
+    "blind_contains": {
+      "n": 67,
+      "repaired": 22,
+      "repair_rate": 0.3283582089552239,
+      "repair_rate_ci95": [
+        0.22388059701492538,
+        0.44776119402985076
+      ],
+      "mean_calls_all": 7.701492537313433,
+      "mean_calls_all_ci95": [
+        6.776119402985074,
+        8.567164179104477
+      ],
+      "mean_calls_to_repair": 3.0,
+      "median_calls_to_repair": 1.0,
+      "median_penalty": 0.5,
+      "mean_penalty": 0.6164772727272727,
+      "grounded_repairs": 20,
+      "grounded_share_of_repairs": 0.9090909090909091,
+      "mean_prompt_tokens": 4982.089552238806,
+      "mean_compute_s": 7.590784677373829,
+      "total_cost_usd": 0.0538314,
+      "repair_rate_at_budget": [
+        0.22388059701492538,
+        0.22388059701492538,
+        0.22388059701492538,
+        0.23880597014925373,
+        0.2537313432835821,
+        0.26865671641791045,
+        0.2835820895522388,
+        0.2835820895522388,
+        0.29850746268656714,
+        0.3283582089552239
+      ],
+      "auc_budget": 0.2626865671641791
+    },
+    "blind_random": {
+      "n": 67,
+      "repaired": 17,
+      "repair_rate": 0.2537313432835821,
+      "repair_rate_ci95": [
+        0.14925373134328357,
+        0.3582089552238806
+      ],
+      "mean_calls_all": 8.253731343283581,
+      "mean_calls_all_ci95": [
+        7.462686567164179,
+        9.014925373134329
+      ],
+      "mean_calls_to_repair": 3.1176470588235294,
+      "median_calls_to_repair": 2.0,
+      "median_penalty": 1.25,
+      "mean_penalty": 1.2830882352941178,
+      "grounded_repairs": 13,
+      "grounded_share_of_repairs": 0.7647058823529411,
+      "mean_prompt_tokens": 5804.671641791045,
+      "mean_compute_s": 8.1412196002845,
+      "total_cost_usd": 0.06256635,
+      "repair_rate_at_budget": [
+        0.05970149253731343,
+        0.14925373134328357,
+        0.1791044776119403,
+        0.208955223880597,
+        0.22388059701492538,
+        0.22388059701492538,
+        0.22388059701492538,
+        0.22388059701492538,
+        0.2537313432835821,
+        0.2537313432835821
+      ],
+      "auc_budget": 0.2
+    },
+    "ladder": {
+      "n": 67,
+      "repaired": 10,
+      "repair_rate": 0.14925373134328357,
+      "repair_rate_ci95": [
+        0.07462686567164178,
+        0.23880597014925373
+      ],
+      "mean_calls_all": 3.014925373134328,
+      "mean_calls_all_ci95": [
+        2.746268656716418,
+        3.298507462686567
+      ],
+      "mean_calls_to_repair": 1.5,
+      "median_calls_to_repair": 1.0,
+      "median_penalty": 0.5,
+      "mean_penalty": 0.65,
+      "grounded_repairs": 10,
+      "grounded_share_of_repairs": 1.0,
+      "mean_prompt_tokens": 3541.716417910448,
+      "mean_compute_s": 2.899314762551838,
+      "total_cost_usd": 0.03426405,
+      "repair_rate_at_budget": [
+        0.08955223880597014,
+        0.13432835820895522,
+        0.14925373134328357,
+        0.14925373134328357,
+        0.14925373134328357,
+        0.14925373134328357,
+        0.14925373134328357,
+        0.14925373134328357,
+        0.14925373134328357,
+        0.14925373134328357
+      ],
+      "auc_budget": 0.1417910447761194
+    }
+  },
+  "picky_vs": {
+    "picky_fb": {
+      "delta_repair_rate": -0.029850746268656716,
+      "delta_repair_rate_ci95": [
+        -0.07462686567164178,
+        0.0
+      ],
+      "ref_only": 0,
+      "other_only": 2,
+      "mcnemar_p": 0.5,
+      "n_both_repaired": 18,
+      "delta_calls_to_repair_both_repaired": 0.0,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_calls_all": -3.2238805970149254,
+      "delta_calls_all_ci95": [
+        -3.7761194029850746,
+        -2.626865671641791
+      ],
+      "delta_auc_budget": -0.01044776119402985,
+      "delta_auc_budget_ci95": [
+        -0.02835820895522388,
+        0.0
+      ],
+      "delta_penalty_both_repaired": 0.0,
+      "delta_penalty_both_repaired_ci95": [
+        0.0,
+        0.0
+      ],
+      "ref_lower_penalty": 0,
+      "equal_penalty": 18,
+      "other_lower_penalty": 0
+    },
+    "picky_noprobe": {
+      "delta_repair_rate": -0.04477611940298507,
+      "delta_repair_rate_ci95": [
+        -0.1044776119402985,
+        0.0
+      ],
+      "ref_only": 0,
+      "other_only": 3,
+      "mcnemar_p": 0.25,
+      "n_both_repaired": 18,
+      "delta_calls_to_repair_both_repaired": 0.2222222222222222,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        0.0,
+        0.6666666666666666
+      ],
+      "delta_calls_all": 1.0,
+      "delta_calls_all_ci95": [
+        0.208955223880597,
+        1.791044776119403
+      ],
+      "delta_auc_budget": -0.029850746268656716,
+      "delta_auc_budget_ci95": [
+        -0.06268656716417911,
+        -0.0059701492537313425
+      ],
+      "delta_penalty_both_repaired": -0.011986346040287137,
+      "delta_penalty_both_repaired_ci95": [
+        -0.03595903812086141,
+        0.0
+      ],
+      "ref_lower_penalty": 1,
+      "equal_penalty": 17,
+      "other_lower_penalty": 0
+    },
+    "oracle_gold": {
+      "delta_repair_rate": -0.029850746268656716,
+      "delta_repair_rate_ci95": [
+        -0.1044776119402985,
+        0.04477611940298507
+      ],
+      "ref_only": 2,
+      "other_only": 4,
+      "mcnemar_p": 0.6875,
+      "n_both_repaired": 16,
+      "delta_calls_to_repair_both_repaired": 0.4375,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        0.0,
+        1.3125
+      ],
+      "delta_calls_all": 1.5223880597014925,
+      "delta_calls_all_ci95": [
+        0.7164179104477612,
+        2.3134328358208953
+      ],
+      "delta_auc_budget": -0.03134328358208955,
+      "delta_auc_budget_ci95": [
+        -0.0955223880597015,
+        0.029850746268656716
+      ],
+      "delta_penalty_both_repaired": 0.0,
+      "delta_penalty_both_repaired_ci95": [
+        0.0,
+        0.0
+      ],
+      "ref_lower_penalty": 0,
+      "equal_penalty": 16,
+      "other_lower_penalty": 0
+    },
+    "blind_penalty": {
+      "delta_repair_rate": 0.04477611940298507,
+      "delta_repair_rate_ci95": [
+        -0.05970149253731343,
+        0.14925373134328357
+      ],
+      "ref_only": 8,
+      "other_only": 5,
+      "mcnemar_p": 0.5810546875,
+      "n_both_repaired": 10,
+      "delta_calls_to_repair_both_repaired": -2.9,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -5.0,
+        -1.0
+      ],
+      "delta_calls_all": -4.388059701492537,
+      "delta_calls_all_ci95": [
+        -4.955223880597015,
+        -3.791044776119403
+      ],
+      "delta_auc_budget": 0.14925373134328357,
+      "delta_auc_budget_ci95": [
+        0.06716417910447761,
+        0.24179104477611935
+      ],
+      "delta_penalty_both_repaired": -0.044135378001606704,
+      "delta_penalty_both_repaired_ci95": [
+        -0.11101024087299327,
+        0.02867705343408658
+      ],
+      "ref_lower_penalty": 5,
+      "equal_penalty": 3,
+      "other_lower_penalty": 2,
+      "mcnemar_p_holm": 1.0
+    },
+    "blind_contains": {
+      "delta_repair_rate": -0.05970149253731343,
+      "delta_repair_rate_ci95": [
+        -0.13432835820895522,
+        0.014925373134328358
+      ],
+      "ref_only": 1,
+      "other_only": 5,
+      "mcnemar_p": 0.21875,
+      "n_both_repaired": 17,
+      "delta_calls_to_repair_both_repaired": -0.29411764705882354,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -0.9411764705882353,
+        0.11764705882352941
+      ],
+      "delta_calls_all": -2.925373134328358,
+      "delta_calls_all_ci95": [
+        -3.582089552238806,
+        -2.2238805970149254
+      ],
+      "delta_auc_budget": -0.007462686567164179,
+      "delta_auc_budget_ci95": [
+        -0.05671641791044775,
+        0.0417910447761194
+      ],
+      "delta_penalty_both_repaired": -0.12820290905541817,
+      "delta_penalty_both_repaired_ci95": [
+        -0.20115069665034055,
+        -0.059058460905574074
+      ],
+      "ref_lower_penalty": 12,
+      "equal_penalty": 3,
+      "other_lower_penalty": 2,
+      "mcnemar_p_holm": 0.65625
+    },
+    "blind_random": {
+      "delta_repair_rate": 0.014925373134328358,
+      "delta_repair_rate_ci95": [
+        -0.07462686567164178,
+        0.1044776119402985
+      ],
+      "ref_only": 5,
+      "other_only": 4,
+      "mcnemar_p": 1.0,
+      "n_both_repaired": 13,
+      "delta_calls_to_repair_both_repaired": -0.6923076923076923,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -1.7692307692307692,
+        0.6923076923076923
+      ],
+      "delta_calls_all": -3.4776119402985075,
+      "delta_calls_all_ci95": [
+        -4.17910447761194,
+        -2.7313432835820897
+      ],
+      "delta_auc_budget": 0.05522388059701492,
+      "delta_auc_budget_ci95": [
+        -0.020895522388059706,
+        0.1373134328358209
+      ],
+      "delta_penalty_both_repaired": -1.0493469151717014,
+      "delta_penalty_both_repaired_ci95": [
+        -1.3958113916507366,
+        -0.719441292530137
+      ],
+      "ref_lower_penalty": 13,
+      "equal_penalty": 0,
+      "other_lower_penalty": 0,
+      "mcnemar_p_holm": 1.0
+    },
+    "ladder": {
+      "delta_repair_rate": 0.11940298507462686,
+      "delta_repair_rate_ci95": [
+        0.0,
+        0.23880597014925373
+      ],
+      "ref_only": 12,
+      "other_only": 4,
+      "mcnemar_p": 0.076812744140625,
+      "n_both_repaired": 6,
+      "delta_calls_to_repair_both_repaired": 0.6666666666666666,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -1.1666666666666667,
+        3.3333333333333335
+      ],
+      "delta_calls_all": 1.7611940298507462,
+      "delta_calls_all_ci95": [
+        1.2238805970149254,
+        2.3134328358208953
+      ],
+      "delta_auc_budget": 0.11343283582089554,
+      "delta_auc_budget_ci95": [
+        0.0029850746268656743,
+        0.22835820895522388
+      ],
+      "delta_penalty_both_repaired": -0.4040576581443241,
+      "delta_penalty_both_repaired_ci95": [
+        -0.5667958600703881,
+        -0.28441807624172283
+      ],
+      "ref_lower_penalty": 6,
+      "equal_penalty": 0,
+      "other_lower_penalty": 0,
+      "mcnemar_p_holm": 0.3072509765625
+    }
+  },
+  "picky_fb_vs": {
+    "picky": {
+      "delta_repair_rate": 0.029850746268656716,
+      "delta_repair_rate_ci95": [
+        0.0,
+        0.07462686567164178
+      ],
+      "ref_only": 2,
+      "other_only": 0,
+      "mcnemar_p": 0.5,
+      "n_both_repaired": 18,
+      "delta_calls_to_repair_both_repaired": 0.0,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_calls_all": 3.2238805970149254,
+      "delta_calls_all_ci95": [
+        2.6417910447761193,
+        3.7761194029850746
+      ],
+      "delta_auc_budget": 0.01044776119402985,
+      "delta_auc_budget_ci95": [
+        0.0,
+        0.029850746268656716
+      ],
+      "delta_penalty_both_repaired": 0.0,
+      "delta_penalty_both_repaired_ci95": [
+        0.0,
+        0.0
+      ],
+      "ref_lower_penalty": 0,
+      "equal_penalty": 18,
+      "other_lower_penalty": 0
+    },
+    "picky_noprobe": {
+      "delta_repair_rate": -0.014925373134328358,
+      "delta_repair_rate_ci95": [
+        -0.05970149253731343,
+        0.029850746268656716
+      ],
+      "ref_only": 1,
+      "other_only": 2,
+      "mcnemar_p": 1.0,
+      "n_both_repaired": 19,
+      "delta_calls_to_repair_both_repaired": 0.3684210526315789,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        0.0,
+        0.9473684210526315
+      ],
+      "delta_calls_all": 4.223880597014926,
+      "delta_calls_all_ci95": [
+        3.388059701492537,
+        5.08955223880597
+      ],
+      "delta_auc_budget": -0.01940298507462686,
+      "delta_auc_budget_ci95": [
+        -0.05373134328358208,
+        0.008955223880597015
+      ],
+      "delta_penalty_both_repaired": -0.026586025005944196,
+      "delta_penalty_both_repaired_ci95": [
+        -0.0684025892954553,
+        0.0
+      ],
+      "ref_lower_penalty": 2,
+      "equal_penalty": 17,
+      "other_lower_penalty": 0
+    },
+    "oracle_gold": {
+      "delta_repair_rate": 0.0,
+      "delta_repair_rate_ci95": [
+        -0.07462686567164178,
+        0.07462686567164178
+      ],
+      "ref_only": 3,
+      "other_only": 3,
+      "mcnemar_p": 1.0,
+      "n_both_repaired": 17,
+      "delta_calls_to_repair_both_repaired": 0.8823529411764706,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        0.0,
+        2.235294117647059
+      ],
+      "delta_calls_all": 4.746268656716418,
+      "delta_calls_all_ci95": [
+        3.8656716417910446,
+        5.641791044776119
+      ],
+      "delta_auc_budget": -0.020895522388059702,
+      "delta_auc_budget_ci95": [
+        -0.08507462686567165,
+        0.0417910447761194
+      ],
+      "delta_penalty_both_repaired": 0.007352941176470588,
+      "delta_penalty_both_repaired_ci95": [
+        0.0,
+        0.022058823529411766
+      ],
+      "ref_lower_penalty": 0,
+      "equal_penalty": 16,
+      "other_lower_penalty": 1
+    },
+    "blind_penalty": {
+      "delta_repair_rate": 0.07462686567164178,
+      "delta_repair_rate_ci95": [
+        -0.029850746268656716,
+        0.1791044776119403
+      ],
+      "ref_only": 9,
+      "other_only": 4,
+      "mcnemar_p": 0.266845703125,
+      "n_both_repaired": 11,
+      "delta_calls_to_repair_both_repaired": -2.727272727272727,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -4.636363636363637,
+        -1.0
+      ],
+      "delta_calls_all": -1.164179104477612,
+      "delta_calls_all_ci95": [
+        -1.8208955223880596,
+        -0.5522388059701493
+      ],
+      "delta_auc_budget": 0.15970149253731342,
+      "delta_auc_budget_ci95": [
+        0.07611940298507464,
+        0.24925373134328363
+      ],
+      "delta_penalty_both_repaired": -0.040123070910551555,
+      "delta_penalty_both_repaired_ci95": [
+        -0.10311785506533072,
+        0.02487918027726975
+      ],
+      "ref_lower_penalty": 5,
+      "equal_penalty": 4,
+      "other_lower_penalty": 2,
+      "mcnemar_p_holm": 0.800537109375
+    },
+    "blind_contains": {
+      "delta_repair_rate": -0.029850746268656716,
+      "delta_repair_rate_ci95": [
+        -0.08955223880597014,
+        0.029850746268656716
+      ],
+      "ref_only": 1,
+      "other_only": 3,
+      "mcnemar_p": 0.625,
+      "n_both_repaired": 19,
+      "delta_calls_to_repair_both_repaired": 0.21052631578947367,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -0.631578947368421,
+        1.0526315789473684
+      ],
+      "delta_calls_all": 0.29850746268656714,
+      "delta_calls_all_ci95": [
+        0.029850746268656716,
+        0.582089552238806
+      ],
+      "delta_auc_budget": 0.00298507462686567,
+      "delta_auc_budget_ci95": [
+        -0.03134328358208956,
+        0.046268656716417916
+      ],
+      "delta_penalty_both_repaired": -0.1147078659969531,
+      "delta_penalty_both_repaired_ci95": [
+        -0.1819810255272802,
+        -0.05181704431282477
+      ],
+      "ref_lower_penalty": 12,
+      "equal_penalty": 5,
+      "other_lower_penalty": 2,
+      "mcnemar_p_holm": 1.0
+    },
+    "blind_random": {
+      "delta_repair_rate": 0.04477611940298507,
+      "delta_repair_rate_ci95": [
+        -0.04477611940298507,
+        0.13432835820895522
+      ],
+      "ref_only": 7,
+      "other_only": 4,
+      "mcnemar_p": 0.548828125,
+      "n_both_repaired": 13,
+      "delta_calls_to_repair_both_repaired": -0.6923076923076923,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -1.7692307692307692,
+        0.6923076923076923
+      ],
+      "delta_calls_all": -0.2537313432835821,
+      "delta_calls_all_ci95": [
+        -0.8955223880597015,
+        0.3582089552238806
+      ],
+      "delta_auc_budget": 0.06567164179104477,
+      "delta_auc_budget_ci95": [
+        -0.011940298507462692,
+        0.14776119402985075
+      ],
+      "delta_penalty_both_repaired": -1.0493469151717014,
+      "delta_penalty_both_repaired_ci95": [
+        -1.395432639565918,
+        -0.7198100512020146
+      ],
+      "ref_lower_penalty": 13,
+      "equal_penalty": 0,
+      "other_lower_penalty": 0,
+      "mcnemar_p_holm": 1.0
+    },
+    "ladder": {
+      "delta_repair_rate": 0.14925373134328357,
+      "delta_repair_rate_ci95": [
+        0.04477611940298507,
+        0.26865671641791045
+      ],
+      "ref_only": 13,
+      "other_only": 3,
+      "mcnemar_p": 0.021270751953125,
+      "n_both_repaired": 7,
+      "delta_calls_to_repair_both_repaired": 1.7142857142857142,
+      "delta_calls_to_repair_both_repaired_ci95": [
+        -0.7142857142857143,
+        4.428571428571429
+      ],
+      "delta_calls_all": 4.985074626865671,
+      "delta_calls_all_ci95": [
+        4.17910447761194,
+        5.776119402985074
+      ],
+      "delta_auc_budget": 0.12388059701492539,
+      "delta_auc_budget_ci95": [
+        0.011940298507462695,
+        0.23880597014925373
+      ],
+      "delta_penalty_both_repaired": -0.3463351355522778,
+      "delta_penalty_both_repaired_ci95": [
+        -0.5166470555924996,
+        -0.19285714285714287
+      ],
+      "ref_lower_penalty": 6,
+      "equal_penalty": 1,
+      "other_lower_penalty": 0,
+      "mcnemar_p_holm": 0.0850830078125
+    }
+  },
+  "witness_picky": {
+    "found": 31,
+    "found_rate": 0.4626865671641791,
+    "found_rate_ci95": [
+      0.34328358208955223,
+      0.582089552238806
+    ],
+    "mean_size": 1.3225806451612903,
+    "mean_precision_vs_gold": 0.8935483870967742,
+    "mean_recall_vs_gold": 0.532258064516129,
+    "all_witnesses_gold": 27,
+    "exactly_gold_set": 4,
+    "mean_probe_calls": 3.8059701492537314,
+    "stage_agreement_all": 0.43283582089552236,
+    "stage_agreement_all_ci95": [
+      0.31343283582089554,
+      0.5522388059701493
+    ],
+    "stage_agreement_when_found": 0.9354838709677419,
+    "stage_agreement_when_found_ci95": [
+      0.8387096774193549,
+      1.0
+    ],
+    "majority_class_baseline": 0.3582089552238806,
+    "confusion_gold_by_pred": {
+      "retrieve": {
+        "retrieve": 12,
+        "select": 1,
+        "generate": 0,
+        "no-witness": 8
+      },
+      "select": {
+        "retrieve": 0,
+        "select": 14,
+        "generate": 0,
+        "no-witness": 10
+      },
+      "generate": {
+        "retrieve": 1,
+        "select": 0,
+        "generate": 3,
+        "no-witness": 18
+      }
+    },
+    "repair_rate_by_pred_stage": {
+      "retrieve": 0.3076923076923077,
+      "select": 0.7333333333333333,
+      "generate": 1.0,
+      "no-witness": 0.0
+    }
+  },
+  "witness_picky_noprobe": {
+    "found": 67,
+    "found_rate": 1.0,
+    "found_rate_ci95": [
+      1.0,
+      1.0
+    ],
+    "mean_size": 1.0,
+    "mean_precision_vs_gold": 0.8656716417910447,
+    "mean_recall_vs_gold": 0.43283582089552236,
+    "all_witnesses_gold": 58,
+    "exactly_gold_set": 0,
+    "mean_probe_calls": 0.0,
+    "stage_agreement_all": 0.8955223880597015,
+    "stage_agreement_all_ci95": [
+      0.8208955223880597,
+      0.9701492537313433
+    ],
+    "stage_agreement_when_found": 0.8955223880597015,
+    "stage_agreement_when_found_ci95": [
+      0.8208955223880597,
+      0.9552238805970149
+    ],
+    "majority_class_baseline": 0.3582089552238806,
+    "confusion_gold_by_pred": {
+      "retrieve": {
+        "retrieve": 19,
+        "select": 2,
+        "generate": 0,
+        "no-witness": 0
+      },
+      "select": {
+        "retrieve": 0,
+        "select": 19,
+        "generate": 5,
+        "no-witness": 0
+      },
+      "generate": {
+        "retrieve": 0,
+        "select": 0,
+        "generate": 22,
+        "no-witness": 0
+      }
+    },
+    "repair_rate_by_pred_stage": {
+      "retrieve": 0.21052631578947367,
+      "select": 0.5714285714285714,
+      "generate": 0.18518518518518517,
+      "no-witness": null
+    }
+  },
+  "no_witness_verdict": {
+    "baselines_pooled": [
+      "blind_penalty",
+      "blind_contains",
+      "blind_random",
+      "ladder"
+    ],
+    "n_no_witness": 36,
+    "n_witness": 31,
+    "any_baseline_repair_rate_no_witness": 0.1111111111111111,
+    "any_baseline_repair_rate_witness": 0.6451612903225806,
+    "difference_ci95": [
+      0.33153153153153153,
+      0.7252252252252253
+    ],
+    "oracle_repair_rate_no_witness": 0.08333333333333333,
+    "oracle_repair_rate_witness": 0.5483870967741935,
+    "picky_mean_calls_no_witness": 4.861111111111111,
+    "blind_penalty_mean_calls_no_witness": 9.972222222222221,
+    "gold_stage_retrieve_or_select": {
+      "n": 45,
+      "flagged_no_witness": 18,
+      "oracle_repair_rate_if_flagged": 0.1111111111111111,
+      "oracle_repair_rate_if_witness": 0.5555555555555556
+    }
+  },
+  "by_type": {
+    "bridge": {
+      "n": 58,
+      "picky": 0.29310344827586204,
+      "picky_fb": 0.3103448275862069,
+      "picky_noprobe": 0.3103448275862069,
+      "oracle_gold": 0.29310344827586204,
+      "blind_penalty": 0.20689655172413793,
+      "blind_contains": 0.3275862068965517,
+      "blind_random": 0.25862068965517243,
+      "ladder": 0.13793103448275862
+    },
+    "comparison": {
+      "n": 9,
+      "picky": 0.1111111111111111,
+      "picky_fb": 0.2222222222222222,
+      "picky_noprobe": 0.3333333333333333,
+      "oracle_gold": 0.3333333333333333,
+      "blind_penalty": 0.3333333333333333,
+      "blind_contains": 0.3333333333333333,
+      "blind_random": 0.2222222222222222,
+      "ladder": 0.2222222222222222
+    }
+  }
+}

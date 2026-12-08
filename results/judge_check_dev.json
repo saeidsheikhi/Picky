@@ -1,0 +1,287 @@
+{
+ "written": "2026-12-07T23:46:41Z",
+ "labels_assigned_by": "AI assistant (Claude Fable 5.2 in Claude Code); no human labelling",
+ "source": "content-addressed call cache; no model call issued by this script",
+ "judges": [
+  "ollama:mistral-small3.1:latest",
+  "openrouter:microsoft/phi-4"
+ ],
+ "items": [
+  {
+   "question": "What South Korean actor was a member of the pop duo TVXQ?",
+   "reference_answers": [
+    "Jung Yun-ho"
+   ],
+   "candidate_answer": "Changmin ",
+   "label_equivalent": false,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "fa57598b466a8734bb545bc2a7b3988ca8a6aad7a4e26601c211a9e3c32e17e1",
+     "called_utc": "2026-12-07T22:25:52Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": true,
+     "correct": false,
+     "raw_text": "```json\n{\"equivalent\": true}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "da81ef1eb6b991332612bec7cbff7074aa5ba31e8d624befb5c7e9dd9bc69bee",
+     "called_utc": "2026-12-07T22:25:22Z"
+    }
+   }
+  },
+  {
+   "question": "Lear's and Oh Comely are both what?",
+   "reference_answers": [
+    "magazine"
+   ],
+   "candidate_answer": "magazines  ",
+   "label_equivalent": true,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "{\"equivalent\": true}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "8ed68c3cc4dc88d3ddf6b44b6f3cefa8d47f3fc346d126c7926415e5a5a055b7",
+     "called_utc": "2026-12-07T22:25:54Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": true}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "1734d92e0b50979e405fca831bb64cf7e1dfdb5bde0c513be3ee5d3f35c44d6d",
+     "called_utc": "2026-12-07T22:25:23Z"
+    }
+   }
+  },
+  {
+   "question": "Marine Air Control Group 48 is stationed at Naval Station Great Lakes which located where?",
+   "reference_answers": [
+    "Lake County, Illinois"
+   ],
+   "candidate_answer": "Illinois. ",
+   "label_equivalent": false,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "7f3f6b7dd21268b3c874a2d6df126301101704a038a5ede2230dedf0d98b56e0",
+     "called_utc": "2026-12-07T22:25:57Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": false}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "6eb7972b4f2e6616d77d0c3d2d5e96a46fe7697d179e588fda5a9efdcf360c26",
+     "called_utc": "2026-12-07T22:25:24Z"
+    }
+   }
+  },
+  {
+   "question": "Any Questions for Ben? was directed by which Australian producer and actor?",
+   "reference_answers": [
+    "Robert Ian \"Rob\" Sitch"
+   ],
+   "candidate_answer": "Rob Sitch ",
+   "label_equivalent": true,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "{\"equivalent\": true}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "52a9a3c3f314c6e6befbc81cbfa93c8c6ddf3d0d15e829c5dedce2f1142cdeec",
+     "called_utc": "2026-12-07T22:26:00Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": true}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "368f3e3a1f28325e1a249c105ea19370d9dd6205248385f545ef9b7bcffd8098",
+     "called_utc": "2026-12-07T22:25:24Z"
+    }
+   }
+  },
+  {
+   "question": "What genre was the film that Chun Woo-hee acted in 2016?",
+   "reference_answers": [
+    "horror film"
+   ],
+   "candidate_answer": "period drama ",
+   "label_equivalent": false,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "c2029839c2795534f7fea036289f28e34b7452f677102315cdb559a3c2322c4b",
+     "called_utc": "2026-12-07T22:26:03Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": false}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "acad31ca9805377c521456db70168e1cc511f3ba982d18a6ef31fed5626f4038",
+     "called_utc": "2026-12-07T22:25:25Z"
+    }
+   }
+  },
+  {
+   "question": "Polk County Florida's second most populated city is home to which mall?",
+   "reference_answers": [
+    "Winter Haven Mall"
+   ],
+   "candidate_answer": "Eagle Ridge Mall ",
+   "label_equivalent": false,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "723ae4daf48d18b907b6400f1fc82c088fbae2dd30e3760f786ecb7c05024dde",
+     "called_utc": "2026-12-07T22:26:05Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "microsoft/phi-4",
+     "call_key": "acad025ba4101ee8b3130df614fd2f85d7ab13083ed60e4b2ac2372e99b25ffd",
+     "called_utc": "2026-12-07T22:25:26Z"
+    }
+   }
+  },
+  {
+   "question": "How was Tiger Pataudi related to Iftikhar Ali Khan Pataudi?",
+   "reference_answers": [
+    "His son"
+   ],
+   "candidate_answer": "father ",
+   "label_equivalent": false,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "1e593fcd97b798664a58b5c38933e93a3f78cc3864bc2f5f89b5d042f6d805ab",
+     "called_utc": "2026-12-07T22:26:08Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": false}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "a5c5bc4aaf4e33c5cef48c6b8f4e2a15559e970d6e32b0073be82dc211b78fb4",
+     "called_utc": "2026-12-07T22:25:26Z"
+    }
+   }
+  },
+  {
+   "question": "What is the population of the town that gets it's water supply from Canobie Lake?",
+   "reference_answers": [
+    "28,776 at the 2010 census"
+   ],
+   "candidate_answer": "28776 ",
+   "label_equivalent": true,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "{\"equivalent\": true}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "b797a9e5065eeaa56c01d4f2073d9f766bb35295efd42240d002a21b8678a624",
+     "called_utc": "2026-12-07T22:26:12Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": true}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "d0cc62d04ce6d298c64b1d5d33433e3eea18a1b8259b35e8247d34b1ee9885fc",
+     "called_utc": "2026-12-07T22:25:27Z"
+    }
+   }
+  },
+  {
+   "question": "Did Zaza Pachulia win an NBA Championship with the Atlanta Hawks?",
+   "reference_answers": [
+    "Zaza Pachulia"
+   ],
+   "candidate_answer": "no ",
+   "label_equivalent": false,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": true,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "1399086d715e24379eb2e4432e9acefeb92a0c837c6a8fcffc32f4b57830758b",
+     "called_utc": "2026-12-07T22:26:14Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": true,
+     "correct": false,
+     "raw_text": "```json\n{\"equivalent\": true}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "62d9acaa0560b0681d85dffa6a5e8e7aee49272256f3426c8d5f206ead7cd54e",
+     "called_utc": "2026-12-07T22:25:28Z"
+    }
+   }
+  },
+  {
+   "question": "At least how many countries does the company that bought Oil Can Henry's operate in?",
+   "reference_answers": [
+    "100 countries"
+   ],
+   "candidate_answer": "more than 100 ",
+   "label_equivalent": true,
+   "judges": {
+    "ollama:mistral-small3.1:latest": {
+     "decision_equivalent": false,
+     "correct": false,
+     "raw_text": "{\"equivalent\": false}",
+     "identity": "b9aaf0c2586a8ed8105feab808c0f034bd4d346203822f048e2366165a13f4ea",
+     "call_key": "ba27d261ea61bb3fe760c0bbd7b1b7a3d4d619eefee80704489affce1c4e9678",
+     "called_utc": "2026-12-07T22:26:17Z"
+    },
+    "openrouter:microsoft/phi-4": {
+     "decision_equivalent": true,
+     "correct": true,
+     "raw_text": "```json\n{\"equivalent\": true}\n```",
+     "identity": "microsoft/phi-4",
+     "call_key": "fe5da565556c26f2deaa88f53cd3469f6cc40ebe4dd031de2398323246987b13",
+     "called_utc": "2026-12-07T22:25:28Z"
+    }
+   }
+  }
+ ],
+ "accuracy": {
+  "ollama:mistral-small3.1:latest": {
+   "correct": 9,
+   "n": 10,
+   "missing": 0,
+   "false_accepts": 0,
+   "false_rejects": 1
+  },
+  "openrouter:microsoft/phi-4": {
+   "correct": 8,
+   "n": 10,
+   "missing": 0,
+   "false_accepts": 2,
+   "false_rejects": 0
+  }
+ }
+}

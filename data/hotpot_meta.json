@@ -1,0 +1,18 @@
+{
+  "source": "HotpotQA distractor validation (hotpotqa/hotpot_qa via Hugging Face datasets)",
+  "license": "CC BY-SA 4.0",
+  "raw_sha256": "d3ad9b87a18ba9a3ce5054f8633310e441ae9e13ada08d66e47acf8d0ae0f7f2",
+  "title_text_variants_ignored": 61,
+  "name": "hotpot",
+  "seed": 2027,
+  "n_passages": 66581,
+  "n_questions": 7405,
+  "splits": {
+    "dev": 300,
+    "test": 1200,
+    "reserve": 5905
+  },
+  "corpus_sha256": "eedb812fe7e2425414b64241c52ecc5f983c7a2db977017b9af41ed80defbc06",
+  "questions_sha256": "dbfe322693a6ac858f92753ce357ba882e67539b95a485a9806226eb2e0647c3",
+  "split_rule": "sort by id, random.Random(2027).shuffle, first 300 dev, next 1200 test, rest reserve"
+}

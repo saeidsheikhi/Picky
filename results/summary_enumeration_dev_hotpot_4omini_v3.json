@@ -1,0 +1,49 @@
+{
+  "namespace": "dev_hotpot_4omini_v3",
+  "corpus_passages": 66581,
+  "queries": 56,
+  "generator_calls": 0,
+  "score_vectors_s": {
+    "n": 56,
+    "mean": 0.011128464913261788,
+    "p50": 0.010596157051622868,
+    "p90": 0.01598372310400009,
+    "max": 0.022129779681563377
+  },
+  "sweep_s": {
+    "n": 56,
+    "mean": 0.0012202299133475339,
+    "p50": 0.000842398963868618,
+    "p90": 0.0014790138229727745,
+    "max": 0.006590954959392548
+  },
+  "lineage_s": {
+    "n": 56,
+    "mean": 0.010306342571441616,
+    "p50": 0.01185813918709755,
+    "p90": 0.01299430150538683,
+    "max": 0.017152106389403343
+  },
+  "propose_s": {
+    "n": 56,
+    "mean": 0.024961529399401376,
+    "p50": 0.014406190253794193,
+    "p90": 0.07418057788163424,
+    "max": 0.10733044892549515
+  },
+  "refinements": {
+    "n": 56,
+    "mean": 5.75,
+    "p50": 4.0,
+    "p90": 15.5,
+    "max": 23.0
+  },
+  "breakpoints_per_query": {
+    "n": 56,
+    "mean": 1493.1785714285713,
+    "p50": 118.5,
+    "p90": 2198.0,
+    "max": 27749.0
+  },
+  "note": "single CPU thread; cross-encoder scores and query embeddings read from the local cache; score_vectors_s is therefore the cached-embedding path"
+}

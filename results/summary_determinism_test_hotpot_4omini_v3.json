@@ -1,0 +1,17 @@
+{
+  "namespace": "test_hotpot_4omini_v3",
+  "model": {
+    "spec": "openrouter:openai/gpt-4o-mini",
+    "identity": "openai/gpt-4o-mini",
+    "pricing": {
+      "prompt": "0.00000015",
+      "completion": "0.0000006",
+      "input_cache_read": "0.000000075"
+    }
+  },
+  "sampled": 200,
+  "errors": 1,
+  "same_answer_rate": 0.9597989949748744,
+  "same_text_rate": 0.9447236180904522,
+  "note": "fresh re-issue (cache bypassed) of a seeded random sample of all cached generator calls of this model identity"
+}

@@ -1,0 +1,979 @@
+{
+  "namespace": "test_hotpot_4omini_v3",
+  "failures": 251,
+  "controls_done": 245,
+  "controls_errors": 6,
+  "witness_cases": 122,
+  "no_witness_cases": 123,
+  "controls_witness": {
+    "empty": {
+      "n": 122,
+      "k": 4,
+      "rate": 0.03278688524590164,
+      "ci95": [
+        0.00819672131147541,
+        0.06557377049180328
+      ]
+    },
+    "irrelevant": {
+      "n": 122,
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "closed_book": {
+      "n": 122,
+      "k": 16,
+      "rate": 0.13114754098360656,
+      "ci95": [
+        0.07377049180327869,
+        0.19672131147540983
+      ]
+    }
+  },
+  "controls_no_witness": {
+    "empty": {
+      "n": 123,
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "irrelevant": {
+      "n": 123,
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "closed_book": {
+      "n": 123,
+      "k": 6,
+      "rate": 0.04878048780487805,
+      "ci95": [
+        0.016260162601626018,
+        0.08943089430894309
+      ]
+    }
+  },
+  "controls_all": {
+    "empty": {
+      "n": 245,
+      "k": 4,
+      "rate": 0.0163265306122449,
+      "ci95": [
+        0.004081632653061225,
+        0.0326530612244898
+      ]
+    },
+    "irrelevant": {
+      "n": 245,
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "closed_book": {
+      "n": 245,
+      "k": 22,
+      "rate": 0.08979591836734693,
+      "ci95": [
+        0.05714285714285714,
+        0.12653061224489795
+      ]
+    }
+  },
+  "witness_sufficient_on_replay": {
+    "n": 122,
+    "k": 122,
+    "rate": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "witness_context_grounded": {
+    "n": 122,
+    "k": 118,
+    "rate": 0.9672131147540983,
+    "ci95": [
+      0.9344262295081968,
+      0.9918032786885246
+    ]
+  },
+  "unverified": {
+    "failures_with_answer_string_candidate": {
+      "n": 245,
+      "k": 242,
+      "rate": 0.9877551020408163,
+      "ci95": [
+        0.9714285714285714,
+        1.0
+      ]
+    },
+    "top_candidate_is_gold": {
+      "n": 245,
+      "k": 211,
+      "rate": 0.8612244897959184,
+      "ci95": [
+        0.8163265306122449,
+        0.9020408163265307
+      ]
+    },
+    "top_candidate_alone_sufficient_when_probed": {
+      "n": 195,
+      "k": 47,
+      "rate": 0.24102564102564103,
+      "ci95": [
+        0.1794871794871795,
+        0.30256410256410254
+      ]
+    },
+    "witness_sets_without_answer_string_passage": {
+      "n": 122,
+      "k": 4,
+      "rate": 0.03278688524590164,
+      "ci95": [
+        0.00819672131147541,
+        0.06557377049180328
+      ]
+    },
+    "witness_sets_larger_than_one": {
+      "n": 122,
+      "k": 25,
+      "rate": 0.20491803278688525,
+      "ci95": [
+        0.13934426229508196,
+        0.2786885245901639
+      ]
+    }
+  },
+  "repaired_by_any_method": {
+    "witness": {
+      "n": 122,
+      "k": 94,
+      "rate": 0.7704918032786885,
+      "ci95": [
+        0.6967213114754098,
+        0.8442622950819673
+      ]
+    },
+    "no_witness": {
+      "n": 123,
+      "k": 12,
+      "rate": 0.0975609756097561,
+      "ci95": [
+        0.04878048780487805,
+        0.15447154471544716
+      ]
+    },
+    "answer_string_candidate": {
+      "n": 242,
+      "k": 104,
+      "rate": 0.4297520661157025,
+      "ci95": [
+        0.3677685950413223,
+        0.49173553719008267
+      ]
+    },
+    "no_answer_string_candidate": {
+      "n": 3,
+      "k": 2,
+      "rate": 0.6666666666666666,
+      "ci95": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "attribution": {
+    "picky": {
+      "repairs_in_witness_cases": 73,
+      "repair_context_contains_all_witnesses": {
+        "n": 73,
+        "k": 73,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_context_contains_some_witness": {
+        "n": 73,
+        "k": 73,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "answer_lost_without_witness": {
+        "n": 73,
+        "k": 71,
+        "rate": 0.9726027397260274,
+        "ci95": [
+          0.9315068493150684,
+          1.0
+        ]
+      },
+      "answer_lost_without_placebo": {
+        "n": 63,
+        "k": 11,
+        "rate": 0.1746031746031746,
+        "ci95": [
+          0.07936507936507936,
+          0.2698412698412698
+        ]
+      },
+      "paired_with_placebo": {
+        "n": 63,
+        "lost_without_witness": 61,
+        "lost_without_placebo": 11,
+        "diff_ci95": [
+          0.6825396825396826,
+          0.8888888888888888
+        ]
+      },
+      "answer_lost_without_answer_string_passages": {
+        "n": 72,
+        "k": 68,
+        "rate": 0.9444444444444444,
+        "ci95": [
+          0.8888888888888888,
+          0.9861111111111112
+        ]
+      },
+      "repairs_with_answer_string_passage": {
+        "n": 73,
+        "k": 72,
+        "rate": 0.9863013698630136,
+        "ci95": [
+          0.958904109589041,
+          1.0
+        ]
+      },
+      "repairs_in_no_witness_cases": 0
+    },
+    "blind_contains": {
+      "repairs_in_witness_cases": 83,
+      "repair_context_contains_all_witnesses": {
+        "n": 83,
+        "k": 75,
+        "rate": 0.9036144578313253,
+        "ci95": [
+          0.8313253012048193,
+          0.963855421686747
+        ]
+      },
+      "repair_context_contains_some_witness": {
+        "n": 83,
+        "k": 80,
+        "rate": 0.963855421686747,
+        "ci95": [
+          0.9156626506024096,
+          1.0
+        ]
+      },
+      "answer_lost_without_witness": {
+        "n": 80,
+        "k": 80,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "answer_lost_without_placebo": {
+        "n": 71,
+        "k": 10,
+        "rate": 0.14084507042253522,
+        "ci95": [
+          0.07042253521126761,
+          0.22535211267605634
+        ]
+      },
+      "paired_with_placebo": {
+        "n": 71,
+        "lost_without_witness": 71,
+        "lost_without_placebo": 10,
+        "diff_ci95": [
+          0.7746478873239436,
+          0.9295774647887324
+        ]
+      },
+      "answer_lost_without_answer_string_passages": {
+        "n": 80,
+        "k": 77,
+        "rate": 0.9625,
+        "ci95": [
+          0.9125,
+          1.0
+        ]
+      },
+      "repairs_with_answer_string_passage": {
+        "n": 83,
+        "k": 80,
+        "rate": 0.963855421686747,
+        "ci95": [
+          0.9156626506024096,
+          1.0
+        ]
+      },
+      "repairs_in_no_witness_cases": 7
+    },
+    "blind_random": {
+      "repairs_in_witness_cases": 77,
+      "repair_context_contains_all_witnesses": {
+        "n": 77,
+        "k": 65,
+        "rate": 0.8441558441558441,
+        "ci95": [
+          0.7532467532467533,
+          0.922077922077922
+        ]
+      },
+      "repair_context_contains_some_witness": {
+        "n": 77,
+        "k": 71,
+        "rate": 0.922077922077922,
+        "ci95": [
+          0.8571428571428571,
+          0.974025974025974
+        ]
+      },
+      "answer_lost_without_witness": {
+        "n": 71,
+        "k": 67,
+        "rate": 0.9436619718309859,
+        "ci95": [
+          0.8873239436619719,
+          0.9859154929577465
+        ]
+      },
+      "answer_lost_without_placebo": {
+        "n": 64,
+        "k": 7,
+        "rate": 0.109375,
+        "ci95": [
+          0.03125,
+          0.1875
+        ]
+      },
+      "paired_with_placebo": {
+        "n": 64,
+        "lost_without_witness": 60,
+        "lost_without_placebo": 7,
+        "diff_ci95": [
+          0.734375,
+          0.921875
+        ]
+      },
+      "answer_lost_without_answer_string_passages": {
+        "n": 67,
+        "k": 62,
+        "rate": 0.9253731343283582,
+        "ci95": [
+          0.8507462686567164,
+          0.9850746268656716
+        ]
+      },
+      "repairs_with_answer_string_passage": {
+        "n": 77,
+        "k": 67,
+        "rate": 0.8701298701298701,
+        "ci95": [
+          0.7922077922077922,
+          0.935064935064935
+        ]
+      },
+      "repairs_in_no_witness_cases": 9
+    },
+    "blind_penalty": {
+      "repairs_in_witness_cases": 59,
+      "repair_context_contains_all_witnesses": {
+        "n": 59,
+        "k": 48,
+        "rate": 0.8135593220338984,
+        "ci95": [
+          0.711864406779661,
+          0.9152542372881356
+        ]
+      },
+      "repair_context_contains_some_witness": {
+        "n": 59,
+        "k": 52,
+        "rate": 0.8813559322033898,
+        "ci95": [
+          0.7966101694915254,
+          0.9491525423728814
+        ]
+      },
+      "answer_lost_without_witness": {
+        "n": 52,
+        "k": 52,
+        "rate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "answer_lost_without_placebo": {
+        "n": 43,
+        "k": 4,
+        "rate": 0.09302325581395349,
+        "ci95": [
+          0.023255813953488372,
+          0.18604651162790697
+        ]
+      },
+      "paired_with_placebo": {
+        "n": 43,
+        "lost_without_witness": 43,
+        "lost_without_placebo": 4,
+        "diff_ci95": [
+          0.813953488372093,
+          0.9767441860465116
+        ]
+      },
+      "answer_lost_without_answer_string_passages": {
+        "n": 52,
+        "k": 49,
+        "rate": 0.9423076923076923,
+        "ci95": [
+          0.8653846153846154,
+          1.0
+        ]
+      },
+      "repairs_with_answer_string_passage": {
+        "n": 59,
+        "k": 52,
+        "rate": 0.8813559322033898,
+        "ci95": [
+          0.7966101694915254,
+          0.9491525423728814
+        ]
+      },
+      "repairs_in_no_witness_cases": 7
+    },
+    "witness_free_methods_pooled": {
+      "repairs": 219,
+      "contains_some_witness": {
+        "n": 219,
+        "k": 203,
+        "rate": 0.9269406392694064,
+        "ci95": [
+          0.8904109589041096,
+          0.958904109589041
+        ]
+      },
+      "explained_by_witness": {
+        "n": 219,
+        "k": 199,
+        "rate": 0.908675799086758,
+        "ci95": [
+          0.867579908675799,
+          0.9452054794520548
+        ]
+      },
+      "answer_lost_without_witness": {
+        "n": 203,
+        "k": 199,
+        "rate": 0.9802955665024631,
+        "ci95": [
+          0.9605911330049262,
+          0.9950738916256158
+        ]
+      },
+      "answer_lost_without_placebo": {
+        "n": 178,
+        "k": 21,
+        "rate": 0.11797752808988764,
+        "ci95": [
+          0.07303370786516854,
+          0.16853932584269662
+        ]
+      },
+      "paired_with_placebo": {
+        "n": 178,
+        "diff": 0.8595505617977528,
+        "ci95": [
+          0.8089887640449438,
+          0.9101123595505618
+        ]
+      }
+    }
+  },
+  "H5": {
+    "context_grounded": {
+      "n": 122,
+      "k": 118,
+      "rate": 0.9672131147540983,
+      "ci95": [
+        0.9344262295081968,
+        0.9918032786885246
+      ]
+    },
+    "closed_book_known_witness_cases": {
+      "n": 122,
+      "k": 16,
+      "rate": 0.13114754098360656,
+      "ci95": [
+        0.07377049180327869,
+        0.19672131147540983
+      ]
+    },
+    "supported": true
+  },
+  "H6": {
+    "picky": {
+      "n": 63,
+      "lost_without_witness": 61,
+      "lost_without_placebo": 11,
+      "diff_ci95": [
+        0.6825396825396826,
+        0.8888888888888888
+      ]
+    },
+    "witness_free_pooled": {
+      "n": 178,
+      "diff": 0.8595505617977528,
+      "ci95": [
+        0.8089887640449438,
+        0.9101123595505618
+      ]
+    },
+    "supported": true
+  },
+  "triage": {
+    "classes": {
+      "stable-alternative": 87,
+      "abstains": 9,
+      "unstable": 27
+    },
+    "stable-alternative": {
+      "n": 87,
+      "repaired_by_any_method": {
+        "n": 87,
+        "k": 4,
+        "rate": 0.04597701149425287,
+        "ci95": [
+          0.011494252873563218,
+          0.09195402298850575
+        ]
+      },
+      "closed_book_ok": {
+        "n": 87,
+        "k": 4,
+        "rate": 0.04597701149425287,
+        "ci95": [
+          0.011494252873563218,
+          0.09195402298850575
+        ]
+      },
+      "base_answer_judged_equivalent": {
+        "n": 87,
+        "k": 35,
+        "rate": 0.40229885057471265,
+        "ci95": [
+          0.2988505747126437,
+          0.5057471264367817
+        ]
+      },
+      "triage_answer_judged_equivalent": {
+        "n": 87,
+        "k": 41,
+        "rate": 0.47126436781609193,
+        "ci95": [
+          0.367816091954023,
+          0.5747126436781609
+        ]
+      }
+    },
+    "abstains": {
+      "n": 9,
+      "repaired_by_any_method": {
+        "n": 9,
+        "k": 4,
+        "rate": 0.4444444444444444,
+        "ci95": [
+          0.1111111111111111,
+          0.7777777777777778
+        ]
+      },
+      "closed_book_ok": {
+        "n": 9,
+        "k": 2,
+        "rate": 0.2222222222222222,
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ]
+      },
+      "base_answer_judged_equivalent": {
+        "n": 9,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "triage_answer_judged_equivalent": {
+        "n": 0,
+        "k": 0,
+        "rate": null,
+        "ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "unstable": {
+      "n": 27,
+      "repaired_by_any_method": {
+        "n": 27,
+        "k": 4,
+        "rate": 0.14814814814814814,
+        "ci95": [
+          0.037037037037037035,
+          0.2962962962962963
+        ]
+      },
+      "closed_book_ok": {
+        "n": 27,
+        "k": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "base_answer_judged_equivalent": {
+        "n": 27,
+        "k": 6,
+        "rate": 0.2222222222222222,
+        "ci95": [
+          0.07407407407407407,
+          0.37037037037037035
+        ]
+      },
+      "triage_answer_judged_equivalent": {
+        "n": 27,
+        "k": 8,
+        "rate": 0.2962962962962963,
+        "ci95": [
+          0.14814814814814814,
+          0.48148148148148145
+        ]
+      }
+    }
+  },
+  "judge": {
+    "models": [
+      "ollama:mistral-small3.1:latest",
+      "openrouter:microsoft/phi-4"
+    ],
+    "judged": 245,
+    "errors": 0,
+    "unparsed": 1,
+    "rule": "confirmed failure: no judge accepts the base answer; confirmed repair: every judge accepts the repaired answer",
+    "agreement_on_base_answers": {
+      "n": 244,
+      "observed": 0.8729508196721312,
+      "cohen_kappa": 0.6965661103979461,
+      "accepted_by_judge_1": 0.27459016393442626,
+      "accepted_by_judge_2": 0.319672131147541
+    },
+    "base_answer_accepted_by_some_judge": {
+      "n": 245,
+      "k": 89,
+      "rate": 0.363265306122449,
+      "ci95": [
+        0.3020408163265306,
+        0.42448979591836733
+      ]
+    },
+    "base_answer_accepted_by_all_judges": {
+      "n": 245,
+      "k": 57,
+      "rate": 0.23265306122448978,
+      "ci95": [
+        0.17959183673469387,
+        0.2857142857142857
+      ]
+    },
+    "base_accepted_by_all_witness": {
+      "n": 122,
+      "k": 16,
+      "rate": 0.13114754098360656,
+      "ci95": [
+        0.07377049180327869,
+        0.19672131147540983
+      ]
+    },
+    "base_accepted_by_all_no_witness": {
+      "n": 123,
+      "k": 41,
+      "rate": 0.3333333333333333,
+      "ci95": [
+        0.25203252032520324,
+        0.4146341463414634
+      ]
+    }
+  },
+  "judge_sensitivity": {
+    "judge_confirmed_failures": 156,
+    "witness_found": {
+      "n": 156,
+      "k": 95,
+      "rate": 0.6089743589743589,
+      "ci95": [
+        0.532051282051282,
+        0.6858974358974359
+      ]
+    },
+    "methods": {
+      "picky": {
+        "repair_at_1": {
+          "n": 156,
+          "k": 40,
+          "rate": 0.2564102564102564,
+          "ci95": [
+            0.19230769230769232,
+            0.3269230769230769
+          ]
+        },
+        "repair_at_10": {
+          "n": 156,
+          "k": 59,
+          "rate": 0.3782051282051282,
+          "ci95": [
+            0.30128205128205127,
+            0.4551282051282051
+          ]
+        },
+        "repairs_judged_equivalent": {
+          "n": 73,
+          "k": 71,
+          "rate": 0.9726027397260274,
+          "ci95": [
+            0.9315068493150684,
+            1.0
+          ]
+        }
+      },
+      "blind_contains": {
+        "repair_at_1": {
+          "n": 156,
+          "k": 41,
+          "rate": 0.26282051282051283,
+          "ci95": [
+            0.19230769230769232,
+            0.3333333333333333
+          ]
+        },
+        "repair_at_10": {
+          "n": 156,
+          "k": 69,
+          "rate": 0.4423076923076923,
+          "ci95": [
+            0.36538461538461536,
+            0.5192307692307693
+          ]
+        },
+        "repairs_judged_equivalent": {
+          "n": 90,
+          "k": 87,
+          "rate": 0.9666666666666667,
+          "ci95": [
+            0.9222222222222223,
+            1.0
+          ]
+        }
+      },
+      "blind_random": {
+        "repair_at_1": {
+          "n": 156,
+          "k": 19,
+          "rate": 0.12179487179487179,
+          "ci95": [
+            0.07051282051282051,
+            0.17307692307692307
+          ]
+        },
+        "repair_at_10": {
+          "n": 156,
+          "k": 66,
+          "rate": 0.4230769230769231,
+          "ci95": [
+            0.34615384615384615,
+            0.5
+          ]
+        },
+        "repairs_judged_equivalent": {
+          "n": 86,
+          "k": 81,
+          "rate": 0.9418604651162791,
+          "ci95": [
+            0.8837209302325582,
+            0.9883720930232558
+          ]
+        }
+      },
+      "blind_penalty": {
+        "repair_at_1": {
+          "n": 156,
+          "k": 7,
+          "rate": 0.04487179487179487,
+          "ci95": [
+            0.01282051282051282,
+            0.07692307692307693
+          ]
+        },
+        "repair_at_10": {
+          "n": 156,
+          "k": 49,
+          "rate": 0.3141025641025641,
+          "ci95": [
+            0.24358974358974358,
+            0.391025641025641
+          ]
+        },
+        "repairs_judged_equivalent": {
+          "n": 66,
+          "k": 62,
+          "rate": 0.9393939393939394,
+          "ci95": [
+            0.8787878787878788,
+            0.9848484848484849
+          ]
+        }
+      }
+    },
+    "picky_minus_blind_contains_repair_at_10": {
+      "diff": -0.0641025641025641,
+      "ci95": [
+        -0.10897435897435898,
+        -0.019230769230769232
+      ]
+    },
+    "picky_minus_blind_random_repair_at_10": {
+      "diff": -0.04487179487179487,
+      "ci95": [
+        -0.10256410256410256,
+        0.01282051282051282
+      ]
+    },
+    "picky_minus_blind_penalty_repair_at_10": {
+      "diff": 0.0641025641025641,
+      "ci95": [
+        0.0,
+        0.12179487179487179
+      ]
+    },
+    "repaired_by_any_method": {
+      "witness": {
+        "n": 95,
+        "k": 70,
+        "rate": 0.7368421052631579,
+        "ci95": [
+          0.6421052631578947,
+          0.8210526315789474
+        ]
+      },
+      "no_witness": {
+        "n": 61,
+        "k": 11,
+        "rate": 0.18032786885245902,
+        "ci95": [
+          0.08196721311475409,
+          0.2786885245901639
+        ]
+      }
+    },
+    "picky_minus_blind_random_repair_at_1": {
+      "n": 156,
+      "diff": 0.1346153846153846,
+      "ci95": [
+        0.0641025641025641,
+        0.20512820512820512
+      ]
+    },
+    "picky_minus_blind_penalty_repair_at_1": {
+      "n": 156,
+      "diff": 0.21153846153846154,
+      "ci95": [
+        0.14743589743589744,
+        0.27564102564102566
+      ]
+    },
+    "picky_minus_blind_contains_repair_at_1": {
+      "n": 156,
+      "diff": -0.00641025641025641,
+      "ci95": [
+        -0.038461538461538464,
+        0.02564102564102564
+      ]
+    },
+    "witness_minus_no_witness_repaired_by_any": {
+      "diff": 0.5565142364106989,
+      "ci95": [
+        0.42191544434857636,
+        0.6805867126833477
+      ],
+      "n": [
+        95,
+        61
+      ]
+    }
+  },
+  "H7": {
+    "stable_alternative_triage_answer_accepted": {
+      "n": 87,
+      "k": 41,
+      "rate": 0.47126436781609193,
+      "ci95": [
+        0.367816091954023,
+        0.5747126436781609
+      ]
+    },
+    "witness_cases_base_answer_accepted": {
+      "n": 122,
+      "k": 16,
+      "rate": 0.13114754098360656,
+      "ci95": [
+        0.07377049180327869,
+        0.19672131147540983
+      ]
+    },
+    "difference": {
+      "diff": 0.34011682683248534,
+      "ci95": [
+        0.21867345016016584,
+        0.46316186169210477
+      ],
+      "n": [
+        87,
+        122
+      ]
+    },
+    "supported": true
+  },
+  "H8": {
+    "a_supported": true,
+    "b_not_worse_than_random_by_5_points": false,
+    "b_superior_to_random": false,
+    "c_supported": true
+  },
+  "calls": 1291,
+  "cost_usd": 0.0909618
+}

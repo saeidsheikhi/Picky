@@ -1,4 +1,67 @@
-# Picky: why-not provenance for debugging RAG pipelines
+<a id="top"></a>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo-light.svg" alt="Picky" width="400">
+</picture>
+
+<h1>Picky: Why-Not Provenance for Debugging<br>Retrieval-Augmented Generation Pipelines</h1>
+
+<p>
+Give Picky a question, the answer your RAG pipeline produced and the answer you <b>expected</b>.
+It finds the passages that would have supported that answer, names the pipeline operator that lost them,
+computes the smallest configuration change that brings them back, and tests whether they are really the reason.
+</p>
+
+<p>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1f78d1?labelColor=1b1f24"></a>
+<a href="DATA_LICENSES.md"><img alt="Data: CC BY-SA 4.0" src="https://img.shields.io/badge/data-CC%20BY--SA%204.0-1f78d1?labelColor=1b1f24"></a>
+<a href="#installation-in-detail"><img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-1f78d1?labelColor=1b1f24&amp;logo=python&amp;logoColor=white"></a>
+<a href="#using-your-own-generator-ollama-or-openrouter"><img alt="Generators: Ollama and OpenRouter" src="https://img.shields.io/badge/generators-Ollama%20%C2%B7%20OpenRouter-1f78d1?labelColor=1b1f24"></a>
+<br>
+<a href="#quick-start-the-offline-demonstration"><img alt="Demo: Streamlit, offline replay" src="https://img.shields.io/badge/demo-Streamlit%20%C2%B7%20offline%20replay-e8590c?labelColor=1b1f24&amp;logo=streamlit&amp;logoColor=white"></a>
+<a href="docs/EVALUATION.md"><img alt="Evaluation plan frozen before the held-out runs" src="https://img.shields.io/badge/evaluation-frozen%20before%20held--out%20runs-e8590c?labelColor=1b1f24"></a>
+<a href="#pre-specified-hypotheses-and-their-outcomes"><img alt="Pre-specified tests: 7 supported, 3 not supported" src="https://img.shields.io/badge/pre--specified%20tests-7%20supported%20%C2%B7%203%20not%20supported-9a6700?labelColor=1b1f24"></a>
+<a href="#known-limitations"><img alt="Paper: under review" src="https://img.shields.io/badge/paper-under%20review-59636e?labelColor=1b1f24"></a>
+</p>
+
+<p>
+<a href="#quick-start-the-offline-demonstration"><b>Quick start</b></a> &nbsp;·&nbsp;
+<a href="#demonstration-walkthrough"><b>Demo</b></a> &nbsp;·&nbsp;
+<a href="#architecture-and-workflow"><b>Architecture</b></a> &nbsp;·&nbsp;
+<a href="#experimental-highlights"><b>Results</b></a> &nbsp;·&nbsp;
+<a href="#reproducing-the-experiments"><b>Reproduce</b></a> &nbsp;·&nbsp;
+<a href="#documentation"><b>Documentation</b></a> &nbsp;·&nbsp;
+<a href="#citation"><b>Cite</b></a>
+</p>
+
+<a href="docs/images/02_why_not_explanation.png"><img src="docs/images/02_why_not_explanation.png" width="92%" alt="A why-not explanation in the Picky demonstration: one witness, the picky operator RETRIEVE, the exact sweep over the retrieval weight and the cheapest verified refinement"></a>
+
+<sub>A why-not explanation in the demonstration: the witness, the picky operator, the exact sweep over the retrieval weight, and the cheapest verified refinement.</sub>
+
+</div>
+
+<br>
+
+> [!NOTE]
+> **Status.** Research software accompanying a demonstration paper that is under review. Nothing
+> here implies acceptance at any venue. The evaluation includes negative results: Picky does **not**
+> repair more failures than simple baselines. Read [Known limitations](#known-limitations) before
+> relying on it.
+
+## Contents
+
+| The system | Using it | The evidence | About |
+|---|---|---|---|
+| [Overview](#overview) | [Quick start](#quick-start-the-offline-demonstration) | [Experimental highlights](#experimental-highlights) | [Known limitations](#known-limitations) |
+| [Motivation](#motivation) | [Demonstration walkthrough](#demonstration-walkthrough) | [Evaluation results](#evaluation-results) | [Documentation](#documentation) |
+| [How Picky works](#how-picky-works) | [Installation](#installation-in-detail) | [Hypotheses and outcomes](#pre-specified-hypotheses-and-their-outcomes) | [Citation](#citation) |
+| [Key features](#key-features) | [Ollama or OpenRouter](#using-your-own-generator-ollama-or-openrouter) | [Reproducing the experiments](#reproducing-the-experiments) | [License, data and authors](#license-data-and-authors) |
+| [Architecture](#architecture-and-workflow) | [Prepared scenarios](#prepared-scenarios) | [Repository structure](#repository-structure) | |
+
+## Overview
 
 Picky is a provenance-based debugger for retrieval-augmented generation (RAG) pipelines. You give it
 a question, the answer the pipeline produced and the answer you **expected**, and it explains *why
@@ -9,29 +72,6 @@ passages are really the reason for the answer.
 This repository contains the complete implementation, an interactive demonstration that runs
 without any model or API key, the automated tests, and all raw records and scripts of the
 evaluation.
-
-> **Status.** Research software accompanying a demonstration paper that is under review. Nothing
-> here implies acceptance at any venue. The evaluation includes negative results; read
-> [Known limitations](#known-limitations) before relying on Picky.
-
-![Why-not explanation for a retrieval failure](docs/images/02_why_not_explanation.png)
-
-## Contents
-
-- [Motivation](#motivation)
-- [What Picky does](#what-picky-does)
-- [Quick start: the demonstration without models or keys](#quick-start-the-demonstration-without-models-or-keys)
-- [Screenshots](#screenshots)
-- [Architecture and workflow](#architecture-and-workflow)
-- [Installation in detail](#installation-in-detail)
-- [Using your own generator: Ollama or OpenRouter](#using-your-own-generator-ollama-or-openrouter)
-- [Prepared demonstration scenarios](#prepared-demonstration-scenarios)
-- [Evaluation results](#evaluation-results)
-- [Reproducing the experiments](#reproducing-the-experiments)
-- [Repository structure](#repository-structure)
-- [Known limitations](#known-limitations)
-- [Citation](#citation)
-- [License, data and authors](#license-data-and-authors)
 
 ## Motivation
 
@@ -49,7 +89,7 @@ relational why-not provenance does not have: the evidence for an answer is not g
 found and tested with the generator), and an answer may come from the model's own knowledge rather
 than from the context (so the explanation needs controls).
 
-## What Picky does
+## How Picky works
 
 For a failing question, a pipeline configuration `(alpha, k, rerank, m)` and an expected answer:
 
@@ -80,7 +120,140 @@ blind search and an answer-string heuristic) and a manual what-if in which you e
 replay the generator. Paid generator calls go through a budget guard with a hard spending cap, and
 every generator call is stored in a content-addressed cache, so that an explanation can be replayed.
 
-## Quick start: the demonstration without models or keys
+## Key features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-witness.svg" width="44" alt=""><br>
+<b>Generator-tested witnesses</b><br>
+The evidence for the expected answer is found by probing candidate passages with the same generator. No relevance labels are needed, and the probe log is shown.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-operator.svg" width="44" alt=""><br>
+<b>Picky operator and lineage</b><br>
+Each witness is traced through retrieval, reranking and selection. Picky names the stage that drops it: <code>retrieve</code>, <code>select</code> or <code>generate</code>.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-sweep.svg" width="44" alt=""><br>
+<b>Exact why-not sweep</b><br>
+The rank of a witness for every retrieval weight <code>alpha</code> is computed exactly and without a generator call. On 66,581 passages the sweep took 0.8 ms and listing the refinements 14.5 ms on average, with the scores read from the local cache.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-refine.svg" width="44" alt=""><br>
+<b>Verified refinements</b><br>
+Evidence-reaching configurations are enumerated in order of penalty and verified by replaying only the generator, cheapest first. The result is the cheapest refinement that was verified, not a certified minimum.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-controls.svg" width="44" alt=""><br>
+<b>Counterfactual controls</b><br>
+Six replays per explanation separate evidence from the model's own knowledge: witness alone, no passage, unrelated passages, closed-book, and the repaired context without the witness and without a placebo.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-effects.svg" width="44" alt=""><br>
+<b>Side-effect check</b><br>
+A regression suite replays other questions under the refined configuration and reports which answers break and which are additionally fixed.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-verdict.svg" width="44" alt=""><br>
+<b>An honest verdict without a witness</b><br>
+When no candidate set yields the expected answer, Picky stops, proposes no change and classifies the failure from the probe answers at no extra cost.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-replay.svg" width="44" alt=""><br>
+<b>Replayable and budget-guarded</b><br>
+Every generator call is stored in a content-addressed cache, paid calls pass a guard with a hard spending cap, and the demonstration replays its scenarios offline without a model or a key.
+</td>
+</tr>
+</table>
+
+## Experimental highlights
+
+The pipeline is hybrid retrieval over 66,581 pooled HotpotQA passages, cross-encoder reranking, four
+context passages and `gpt-4o-mini` as generator. A *failure* is a question whose answer does not
+match the reference answer. **T1** is the primary held-out run (600 questions, 251 failures) and
+**T6** the confirmatory run on questions never used before (600 questions, 252 failures).
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/highlights-dark.svg">
+  <img src="docs/assets/highlights-light.svg" width="100%" alt="Four figures of run T1, with run T6 below each. A tested witness is found for 49.4% of the failures (124 of 251; T6 49.6%). The repaired answer is lost in 97% of the replays without the witness and in 17% of the replays without a placebo passage (T6 96% and 11%). Picky spends 5.0 generator calls per failure, penalty-ordered blind search 8.5 (T6 4.9 and 8.8). Within ten calls Picky repairs 29% of the failures and the answer-string heuristic 36% (T6 28% and 34%): Picky repairs fewer.">
+</picture>
+</div>
+
+**Picky against three witness-free baselines.** All methods get the same question, expected answer,
+generator and budget of ten generator calls per failure.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/results-dark.svg">
+  <img src="docs/assets/results-light.svg" width="100%" alt="Bar charts for runs T1 and T6. Repaired with the first call, in percent of the failing queries: Picky 19.9 and 19.8, answer-string heuristic 21.5 and 20.6, random-order grid search 9.2 and 9.9, penalty-ordered blind search 4.4 and 2.4. Repaired within ten calls: Picky 29.1 and 27.8, answer-string heuristic 35.9 and 33.7, random-order grid search 34.3 and 30.6, penalty-ordered blind search 26.3 and 27.0. Mean generator calls per failure: Picky 5.02 and 4.86, answer-string heuristic 7.24 and 7.49, random-order grid search 7.89 and 7.89, penalty-ordered blind search 8.51 and 8.80.">
+</picture>
+</div>
+
+**Is the witness really the reason for the answer?**
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/controls-dark.svg">
+  <img src="docs/assets/controls-light.svg" width="100%" alt="Bar chart of the counterfactual controls for runs T1 and T6. Witness sets that are context-grounded: 96.7% and 98.4%. Repaired answer lost when the witness is removed: 97.3% and 95.7%. Lost when a placebo passage is removed instead: 17.5% and 11.1%. Lost when the passages containing the answer string are removed instead: 94.4% and 95.5%. Expected answer also known closed-book in the witness cases: 13.1% and 16.8%.">
+</picture>
+</div>
+
+How to read this:
+
+- **Picky does not repair more failures.** Within ten calls the answer-string heuristic and
+  random-order search repair at least as many failures as Picky, and with the first call the
+  answer-string heuristic is slightly ahead.
+- **What Picky adds is tested evidence.** For about half of the failures it finds a witness; where
+  it does, the witness sets are almost always context-grounded, and removing the witness from a
+  repaired context loses the answer far more often than removing a placebo passage. It spends fewer
+  calls than penalty-ordered blind search and stops with an informative verdict when there is no
+  witness.
+- **A simple heuristic gets close.** On these benchmarks, whose reference answers are mostly
+  verbatim spans, removing the passages that contain the answer string loses the repaired answer
+  as often as removing the verified witness.
+- Several pre-specified hypotheses were **not supported** (smaller repairs than the answer-string
+  heuristic; the closed-book criterion; non-inferiority to random-order search), and the advantage
+  over blind search did not replicate with a 7B local model. See
+  [Evaluation results](#evaluation-results) and [docs/EVALUATION.md](docs/EVALUATION.md).
+
+All figures are drawn from `results/summary_test_hotpot_4omini_v3.json`,
+`results/summary_reserve_hotpot_4omini_v3.json` and the two `results/summary_controls_*.json` files;
+`python scripts/reproduce_summaries.py` recomputes these files from the raw records.
+
+## Architecture and workflow
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <img src="docs/assets/architecture-light.svg" width="100%" alt="Architecture of Picky. Top: the RAG pipeline under inspection, retrieve (hybrid top-k), rerank (cross-encoder), select (top-m) and generate, whose answer differs from the expected one; the picky operator is retrieve, select or generate. Middle: the why-not engine in five steps: witness discovery with generator probes, lineage and picky operator, exact why-not sweep, evidence-reaching configurations ordered by penalty (these three without a generator call), and verified refinement by generator replays. Bottom: verdict and triage when no witness is found, counterfactual controls and side effects after a verified refinement; a call cache, a budget guard and frozen manifests support every step.">
+</picture>
+</div>
+
+<br>
+
+| Component | Module | Role |
+|---|---|---|
+| Corpus and splits | `rag_audit/whynot/corpus.py` | builds the passage corpora and the fixed development / test / reserve splits |
+| Index | `rag_audit/whynot/index.py` | exact BM25, dense embeddings (Ollama), cross-encoder reranker; per-query caches |
+| Pipeline | `rag_audit/whynot/pipeline.py` | `retrieve → rerank → select → generate`; every stage is a pure function of its inputs |
+| Why-not engine | `rag_audit/whynot/engine.py` | witness discovery, lineage and picky operator, exact sweep, enumeration, verification, baselines |
+| Generators and call cache | `rag_audit/whynot/llm.py` | Ollama and OpenRouter clients, content-addressed call cache, cache-independent call meter |
+| Budget guard | `rag_audit/providers.py` | every paid call reserves its worst-case price against a hard cap before it is issued |
+| Controls and triage | `rag_audit/grounding.py`, `rag_audit/controls.py` | counterfactual controls, placebo, triage; held-out runner and judge-based analysis |
+| Experiments and statistics | `rag_audit/whynot/experiment.py`, `report.py`, `followup.py` | frozen manifests, checkpointed runner, bootstrap statistics, determinism / side-effect / fair-space analyses |
+| Demonstration | `app.py`, `rag_audit/demo_*.py` | Streamlit application, cache-only generator, demonstration pack |
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Quick start: the offline demonstration
 
 Requirements: Linux or macOS (on Windows use WSL 2), Python 3.12 (the tested version), about 1 GB
 of free disk including the Python packages. No GPU, no Ollama, no API key.
@@ -102,7 +275,6 @@ In the application, pick an example in the first selection box, press **① Run 
 **② Why not …?**, then **④ Run controls**. A yellow banner states that the generator is in
 *cache-only mode*: recorded calls are replayed, and anything that would need a new generator call
 (your own question, a changed configuration) is refused with a message rather than invented.
-[docs/DEMO.md](docs/DEMO.md) walks through all scenarios.
 
 The same steps by hand:
 
@@ -114,48 +286,73 @@ python -m pytest                           # 66 tests, no network needed
 python -m streamlit run app.py
 ```
 
-## Screenshots
+## Demonstration walkthrough
 
-All screenshots were taken from this repository running in cache-only mode.
+The five steps below follow the prepared scenarios. All screenshots were taken from this repository
+running in cache-only mode; [docs/DEMO.md](docs/DEMO.md) describes every part of the screen and
+gives a five-minute script.
 
-| | |
-|---|---|
-| ![The failing pipeline run](docs/images/01_pipeline_failure.png) **The failure.** The pipeline answers "unknown"; the expected answer is "County Louth". | ![Counterfactual controls](docs/images/03_controls.png) **Controls.** The witness alone yields the answer; no passage, unrelated passages and the model's own knowledge do not; removing the witness from the repaired context loses the answer, removing a placebo does not. |
-| ![Side effects of a refinement](docs/images/04_side_effects.png) **Side effects.** A refinement with a small penalty repairs one question and breaks one of fifteen others. | ![No witness found](docs/images/05_no_witness.png) **No witness.** Picky stops after four probes, proposes no change and classifies the failure. |
+<table>
+<tr>
+<td width="56%" valign="top"><a href="docs/images/01_pipeline_failure.png"><img src="docs/images/01_pipeline_failure.png" alt="The failing pipeline run: the answer is unknown, the expected answer is County Louth"></a></td>
+<td width="44%" valign="top">
+<b>1 · Run the pipeline</b><br><br>
+Choose the first example and press <b>① Run pipeline</b>. The pipeline answers "unknown"; the expected answer is "County Louth". The four context passages are about concert tours, and none names the band's home county. The banner states that recorded generator calls are being replayed.
+</td>
+</tr>
+<tr>
+<td width="56%" valign="top"><a href="docs/images/02_why_not_explanation.png"><img src="docs/images/02_why_not_explanation.png" alt="The why-not explanation: witness The Corrs, picky operator RETRIEVE, sweep and verified refinement"></a></td>
+<td width="44%" valign="top">
+<b>2 · Ask why not</b><br><br>
+Press <b>② Why not "County Louth"?</b> Picky finds one witness, the passage "The Corrs", and names the picky operator: <code>retrieve</code>. The witness is at retrieval rank 23, below the cut at <code>k = 20</code>. The sweep shows its rank for every weight. Of 15 evidence-reaching configurations, computed with 0 generator calls, the cheapest one (<code>alpha 0.5→0.871, k 20→5</code>, penalty 0.558) is verified with the first replay. Two of ten calls are used.
+</td>
+</tr>
+<tr>
+<td width="56%" valign="top"><a href="docs/images/03_controls.png"><img src="docs/images/03_controls.png" alt="Counterfactual controls: six replays and the verdict context-grounded, counterfactual cause"></a></td>
+<td width="44%" valign="top">
+<b>3 · Run the controls</b><br><br>
+Press <b>④ Run controls</b>. The witness alone yields "County Louth". No passage and four unrelated passages yield "unknown", and closed-book the model says "Donegal". Without the witness the repaired context yields "unknown"; without a placebo passage it still yields "County Louth". Verdict: context-grounded, and the witness is a counterfactual cause of the repair.
+</td>
+</tr>
+<tr>
+<td width="56%" valign="top"><a href="docs/images/04_side_effects.png"><img src="docs/images/04_side_effects.png" alt="Side effects: fifteen questions replayed, one broken by the refinement"></a></td>
+<td width="44%" valign="top">
+<b>4 · Check the side effects</b><br><br>
+In the second example (expected answer "Argentine") the refinement <code>m 4→5</code> repairs the question. Replaying fifteen other development questions under the refined configuration changes all fifteen contexts and breaks one answer. A small penalty does not guarantee few side effects.
+</td>
+</tr>
+<tr>
+<td width="56%" valign="top"><a href="docs/images/05_no_witness.png"><img src="docs/images/05_no_witness.png" alt="No witness found after four probes; triage: unstable answers"></a></td>
+<td width="44%" valign="top">
+<b>5 · See a failure without a witness</b><br><br>
+In the seventh example (expected answer "French and English") four sufficiency probes over the best six candidate passages fail. Picky stops after four of ten calls, proposes no change and classifies the failure: the answers are unstable.
+</td>
+</tr>
+</table>
 
-## Architecture and workflow
+The application also offers a comparison with witness-free search under the same call budget, a
+manual what-if in which you edit the context and replay only the generator, and a JSON export of
+everything shown for the current question.
 
-```mermaid
-flowchart LR
-    Q["question + expected answer"] --> P
-    subgraph P["RAG pipeline under inspection"]
-        direction LR
-        R["retrieve<br/>hybrid top-k<br/>(alpha, k)"] --> RR["rerank<br/>cross-encoder"] --> S["select<br/>top-m"] --> G["generate"]
-    end
-    G --> A["answer ≠ expected"]
-    A --> W["1 witness discovery<br/>(probes with the generator)"]
-    W -->|no witness| T["verdict + triage"]
-    W --> L["2 lineage → picky operator"]
-    L --> SW["3 exact weight sweep<br/>(no generator call)"]
-    SW --> E["4 evidence-reaching configurations<br/>ordered by penalty (no generator call)"]
-    E --> V["verified refinement<br/>(generator replay only)"]
-    V --> C["5 counterfactual controls"]
-    V --> SE["6 side effects on other questions"]
-```
+### Prepared scenarios
 
-| Component | Module | Role |
-|---|---|---|
-| Corpus and splits | `rag_audit/whynot/corpus.py` | builds the passage corpora and the fixed development / test / reserve splits |
-| Index | `rag_audit/whynot/index.py` | exact BM25, dense embeddings (Ollama), cross-encoder reranker; per-query caches |
-| Pipeline | `rag_audit/whynot/pipeline.py` | `retrieve → rerank → select → generate`; every stage is a pure function of its inputs |
-| Why-not engine | `rag_audit/whynot/engine.py` | witness discovery, lineage and picky operator, exact sweep, enumeration, verification, baselines |
-| Generators and call cache | `rag_audit/whynot/llm.py` | Ollama and OpenRouter clients, content-addressed call cache, cache-independent call meter |
-| Budget guard | `rag_audit/providers.py` | every paid call reserves its worst-case price against a hard cap before it is issued |
-| Controls and triage | `rag_audit/grounding.py`, `rag_audit/controls.py` | counterfactual controls, placebo, triage; held-out runner and judge-based analysis |
-| Experiments and statistics | `rag_audit/whynot/experiment.py`, `report.py`, `followup.py` | frozen manifests, checkpointed runner, bootstrap statistics, determinism / side-effect / fair-space analyses |
-| Demonstration | `app.py`, `rag_audit/demo_*.py` | Streamlit application, cache-only generator, demonstration pack |
+Eight hand-picked examples from the development split, each replayable without a generator. They
+illustrate the explanation types; **they are not evidence for any claim.**
 
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+| # | Corpus | Expected answer | Picky operator | Outcome |
+|---|---|---|---|---|
+| 1 | HotpotQA | County Louth | retrieve | witness at retrieval rank 23, below the cut at 20; refinement `alpha 0.5→0.871, k 20→5` verified with the first call; witness is a counterfactual cause |
+| 2 | HotpotQA | Argentine | select | reranker puts the witness fifth, the context holds four; `m 4→5` repairs it and breaks 1 of 15 other questions |
+| 3 | HotpotQA | Conservatorio Verdi | select | the reranker demotes the witness; a tighter retrieval repairs it |
+| 4 | HotpotQA | Colman Andrews | generate | both witnesses reach the generator, a competing passage wins; removing it in the manual what-if gives the expected answer |
+| 5 | HotpotQA | John Sullivan | select | two-passage witness set (multi-hop) |
+| 6 | HotpotQA | 16–21 | retrieve | penalty-ordered blind search fails within ten calls |
+| 7 | HotpotQA | French and English | none | no witness found after four probes; triage: unstable answers |
+| 8 | SQuAD | 61% | generate | the evidence is in the context, a competing figure wins |
+
+[docs/DEMO.md](docs/DEMO.md) lists, per scenario, which buttons are covered by the recorded calls,
+and [`demo_pack/expected.json`](demo_pack/expected.json) holds the exact outcomes that
+`python scripts/check_demo.py` verifies.
 
 ## Installation in detail
 
@@ -209,26 +406,6 @@ corpus ships with its complete dense index, so your own questions work there as 
 embedding model is reachable; for HotpotQA build the index first (about an hour with a GPU,
 [docs/REPRODUCE.md](docs/REPRODUCE.md)).
 
-## Prepared demonstration scenarios
-
-Eight hand-picked examples from the development split, each replayable without a generator. They
-illustrate the explanation types; **they are not evidence for any claim.**
-
-| # | Corpus | Expected answer | Picky operator | Outcome |
-|---|---|---|---|---|
-| 1 | HotpotQA | County Louth | retrieve | witness at retrieval rank 23, below the cut at 20; refinement `alpha 0.5→0.871, k 20→5` verified with the first call; witness is a counterfactual cause |
-| 2 | HotpotQA | Argentine | select | reranker puts the witness fifth, the context holds four; `m 4→5` repairs it and breaks 1 of 15 other questions |
-| 3 | HotpotQA | Conservatorio Verdi | select | the reranker demotes the witness; a tighter retrieval repairs it |
-| 4 | HotpotQA | Colman Andrews | generate | both witnesses reach the generator, a competing passage wins; removing it in the manual what-if gives the expected answer |
-| 5 | HotpotQA | John Sullivan | select | two-passage witness set (multi-hop) |
-| 6 | HotpotQA | 16–21 | retrieve | penalty-ordered blind search fails within ten calls |
-| 7 | HotpotQA | French and English | none | no witness found after four probes; triage: unstable answers |
-| 8 | SQuAD | 61% | generate | the evidence is in the context, a competing figure wins |
-
-[docs/DEMO.md](docs/DEMO.md) lists, per scenario, which buttons are covered by the recorded calls,
-and [`demo_pack/expected.json`](demo_pack/expected.json) holds the exact outcomes that
-`python scripts/check_demo.py` verifies.
-
 ## Evaluation results
 
 The evaluation plan (hypotheses, splits, methods, statistics) was frozen before the held-out runs.
@@ -237,7 +414,7 @@ hybrid retrieval over 66,581 pooled HotpotQA passages, cross-encoder reranking, 
 passages and `gpt-4o-mini` as generator; a *failure* is a question whose answer does not match the
 reference answer, and every method may spend at most ten generator calls per failure.
 
-| Percent of failing queries [95% bootstrap interval] | Primary held-out run (`test_hotpot_4omini_v3`) | Confirmatory run (`reserve_hotpot_4omini_v3`) |
+| Percent of failing queries [95% bootstrap interval] | Primary held-out run T1 (`test_hotpot_4omini_v3`) | Confirmatory run T6 (`reserve_hotpot_4omini_v3`) |
 |---|---|---|
 | Questions / failures | 600 / 251 | 600 / 252 |
 | Witness found | 49.4 [43.0, 55.4] | 49.6 [43.7, 55.6] |
@@ -246,28 +423,43 @@ reference answer, and every method may spend at most ten generator calls per fai
 | … random-order grid search | 34.3 [28.7, 40.2] | 30.6 [25.0, 36.1] |
 | … penalty-ordered blind search | 26.3 [20.7, 31.9] | 27.0 [21.8, 32.5] |
 | Repaired with the first call: Picky / answer-string / random / blind | 19.9 / 21.5 / 9.2 / 4.4 | 19.8 / 20.6 / 9.9 / 2.4 |
-| Mean generator calls per failure: Picky / blind | 5.02 / 8.51 | 4.86 / 8.80 |
+| Mean generator calls per failure: Picky / answer-string / random / blind | 5.02 / 7.24 / 7.89 / 8.51 | 4.86 / 7.49 / 7.89 / 8.80 |
 | Witness sets that are context-grounded | 96.7 (118 of 122) | 98.4 (123 of 125) |
 | Expected answer also known closed-book (witness cases) | 13.1 (16 of 122) | 16.8 (21 of 125) |
 | Repaired answer lost without the witness / without a placebo passage | 97.3 (71 of 73) / 17.5 (11 of 63) | 95.7 (67 of 70) / 11.1 (7 of 63) |
+| Repaired answer lost without the passages that contain the answer string | 94.4 (68 of 72) | 95.5 (63 of 66) |
 
 Sources: `results/summary_<namespace>.json` and `results/summary_controls_<namespace>.json`; the
 controls of the primary run cover the first 245 of its 251 failures.
 
-How to read this:
+Paired differences of the repair rate within ten calls, Picky minus the other method, in points:
+answer-string heuristic −6.8 [−10.4, −3.6] on T1 and −6.0 [−9.1, −3.2] on T6; random-order search
+−5.2 [−9.6, −0.8] and −2.8 [−6.7, 0.8]; penalty-ordered blind search +2.8 [−1.6, 7.2] and
++0.8 [−2.8, 4.4]. Four further runs (a second hosted generator, a sparse base pipeline, a 7B local
+model and SQuAD) are reported in [docs/EVALUATION.md](docs/EVALUATION.md).
 
-- **Picky does not repair more failures.** Within ten calls the answer-string heuristic and
-  random-order search repair at least as many failures as Picky, and with the first call the
-  answer-string heuristic is slightly ahead.
-- **What Picky adds is tested evidence.** For about half of the failures it finds a witness; where
-  it does, the witness sets are almost always context-grounded, and removing the witness from a
-  repaired context loses the answer far more often than removing a placebo passage. It spends fewer
-  calls than penalty-ordered blind search and stops with an informative verdict when there is no
-  witness.
-- Several pre-specified hypotheses were **not supported** (smaller repairs than the answer-string
-  heuristic; the closed-book criterion; non-inferiority to random-order search), and the advantage
-  over blind search did not replicate with a 7B local model. See below and
-  [docs/EVALUATION.md](docs/EVALUATION.md).
+### Pre-specified hypotheses and their outcomes
+
+H1 to H4 were frozen before the held-out runs and are decided on T1; the control that decides H4
+was specified before T6 was run and is decided there. H5 to H8 concern the controls,
+the triage and judge-based outcomes; they were frozen after the H1 to H4 results were known, but
+before any control replay or judge decision existed for a held-out question, and are decided on T6.
+
+| | Claim that was tested | Outcome |
+|---|---|---|
+| **H1** efficiency | Picky has a higher budget-averaged repair rate (AUC) than penalty-ordered blind search | supported: +0.076 [0.038, 0.115] on T1, +0.101 [0.063, 0.141] on T6. No such advantage over random-order search |
+| **H2** operator explanation | when a witness is found, the picky operator agrees with the gold-evidence stage more often than the majority class | supported, conditional on a witness: 87.1% [80.6, 92.7] on T1, 92.8% [88.0, 96.8] on T6 |
+| **H3** no-witness verdict | failures without a witness are repaired by the witness-free baselines less often than failures with one | supported: 9.4% vs 75.0% on T1, 7.1% vs 65.6% on T6 |
+| **H4** smaller repairs | Picky's repairs have a lower penalty than those of the answer-string heuristic | **not supported**: with a search space of comparable resolution the sign is reversed, +0.055 [0.030, 0.082] on T6 |
+| **H5** grounding | at least 90% of the witness sets are context-grounded, and the generator knows the answer closed-book in fewer than 15% of the witness cases | **not supported as specified**: grounded 98.4% on T6, but closed-book 16.8%. Both clauses hold on T1 |
+| **H6** attribution | removing the witness loses the repaired answer more often than removing a placebo passage | supported: 95.7% vs 11.1% on T6, 97.3% vs 17.5% on T1 |
+| **H7** triage | the triage answer of stable-alternative failures is accepted by both judges more often than the original answer of failures with a witness | supported: 56.6% vs 10.4% on T6 |
+| **H8a** first call, judge-based | on judge-confirmed failures Picky repairs more with one call than random-order and blind search | supported: +12.2 and +22.0 points on T6 |
+| **H8b** ten calls, judge-based | Picky is not worse than random-order search by more than 5 points | **not supported**: −4.9 [−9.8, 0.0] on T6 |
+| **H8c** verdict, judge-based | the share repaired by any method is higher with a witness than without | supported: +44.5 points [31.7, 56.6] on T6 |
+
+The judges are two language models, not people, and no user study was made. Details, corrections
+and all negative results are in [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## Reproducing the experiments
 
@@ -328,11 +520,27 @@ demo_pack/                  corpora, stored scores and recorded generator calls 
 data/                       question files and corpus metadata (checksums, splits, licences)
 results/                    manifests, raw trial / control / judge records and summaries of every run
 configs/                    example .env files          .env.example    every setting, documented
-docs/                       INSTALL, DEMO, REPRODUCE, EVALUATION, ARCHITECTURE, screenshots
+docs/                       INSTALL, DEMO, REPRODUCE, EVALUATION, ARCHITECTURE
+  images/                   screenshots of the demonstration
+  assets/                   logo, diagram and result figures of this page (light and dark)
 ```
 
 The Python package is called `rag_audit` for historical reasons; renaming it would change the
 source hash recorded in the experiment manifests.
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [docs/INSTALL.md](docs/INSTALL.md) | requirements, the three installation levels, every environment variable, troubleshooting, removal |
+| [docs/DEMO.md](docs/DEMO.md) | the screen, the prepared scenarios, what the recorded calls cover, a five-minute walk-through |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the pipeline, the why-not engine, controls and triage, cache and budget guard, experiments |
+| [docs/EVALUATION.md](docs/EVALUATION.md) | protocol, runs, methods, hypotheses, all outcomes, negative results, corrections |
+| [docs/REPRODUCE.md](docs/REPRODUCE.md) | the three reproduction levels and the relation of this repository to the evaluated code |
+| [results/EXPERIMENT_INDEX.md](results/EXPERIMENT_INDEX.md) | every run of the study, including pilots and the aborted run, with its commands |
+| [demo_pack/README.md](demo_pack/README.md) | content and provenance of the demonstration pack |
+| [configs/README.md](configs/README.md) | the example configurations |
+| [DATA_LICENSES.md](DATA_LICENSES.md) | licences of the datasets, derived files and third-party models |
 
 ## Known limitations
 
@@ -370,7 +578,7 @@ The paper is under review. Until it is published, please cite the software
 
 ```bibtex
 @software{sheikhi_loven_picky_2026,
-  author  = {Sheikhi, Saeid and Loven, Lauri},
+  author  = {Sheikhi, Saeid and Lovén, Lauri},
   title   = {Picky: Why-Not Provenance for Debugging Retrieval-Augmented Generation Pipelines},
   year    = {2026},
   version = {1.0.0},
@@ -385,10 +593,18 @@ The paper is under review. Until it is published, please cite the software
   calls and the result records contain text from HotpotQA and SQuAD v1.1 (both CC BY-SA 4.0, built
   from English Wikipedia) and are distributed under CC BY-SA 4.0; see
   [`DATA_LICENSES.md`](DATA_LICENSES.md), which also lists the third-party models.
-- **Authors:** Saeid Sheikhi and Lauri Loven, Faculty of Information Technology and Electrical
+- **Figures:** the text in the figures under `docs/assets/` is set in Inter (SIL Open Font
+  License 1.1) and stored as outlines, so that the figures look the same on every system.
+- **Authors:** Saeid Sheikhi and Lauri Lovén, Faculty of Information Technology and Electrical
   Engineering, University of Oulu, Finland.
 - **Use of AI tools:** an AI coding assistant (Claude Code, Anthropic) was used under the authors'
   direction for the software, the experiments, the analysis and the documentation. The authors
   reviewed the material and are responsible for it.
 
 Questions and bug reports: please open an issue on GitHub.
+
+<div align="center">
+<br>
+<a href="#top"><img src="docs/assets/logo-mark.svg" width="36" alt="Back to top"></a><br>
+<sub><a href="#top">Back to top</a></sub>
+</div>
